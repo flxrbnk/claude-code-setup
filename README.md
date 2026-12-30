@@ -1,6 +1,6 @@
 # claude-code-setup
 
-Skills und Subagenten für Claude Code, als Plugin in jedem Projekt nutzbar.
+Setup für Claude Code: ein Skript, das Claude Code und Plugins installiert, und ein eigener Subagent als Plugin.
 
 ## In anderen Projekten nutzen
 
@@ -11,7 +11,7 @@ In Claude Code einmalig:
 /plugin install dev-setup@flxrbnk
 ```
 
-Danach gibt es `/dev-setup:skills-auflisten` und den Subagenten `dev-setup:reviewer`.
+Danach gibt es den Subagenten `dev-setup:reviewer`.
 
 Neuen Stand holen (im Terminal, danach Claude Code neu starten):
 
@@ -38,7 +38,7 @@ Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts e
 
 ## Erweitern
 
-- Neuer Skill: `.claude/skills/<name>/SKILL.md` anlegen, wird automatisch gefunden.
+- Neuer Skill: `.claude/skills/<name>/SKILL.md` anlegen und in `.claude-plugin/plugin.json` `"skills": "./.claude/skills/"` eintragen.
 - Neuer Subagent: Datei in `.claude/agents/` anlegen und in `.claude-plugin/plugin.json` unter `agents` eintragen.
 
 ## Einrichten
@@ -53,8 +53,7 @@ Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts e
 | Datei | Zweck |
 |---|---|
 | `.claude/settings.json` | Rechte und eingeschaltete Plugins |
-| `setup.sh` | Installiert fremde Plugins im aktuellen Projekt |
-| `.claude/skills/skills-auflisten/` | Skill, der alle Skills auflistet, Aufruf mit `/skills-auflisten` |
+| `setup.sh` | Installiert Claude Code und fremde Plugins im aktuellen Projekt |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
 | `.claude-plugin/` | Macht das Repo zum installierbaren Plugin |
 
