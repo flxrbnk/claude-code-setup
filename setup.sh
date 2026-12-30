@@ -31,3 +31,7 @@ done
 for p in "${plugins[@]}"; do
   claude plugin install "$p" --scope project
 done
+
+# Eigene Befehle für alle Projekte
+mkdir -p ~/.claude/commands
+cp "$(dirname "$0")"/commands/*.md ~/.claude/commands/

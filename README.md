@@ -1,6 +1,6 @@
 # claude-code-setup
 
-Ein Skript, das Claude Code und eine feste Auswahl an Plugins installiert.
+Ein Skript, das Claude Code, eine feste Auswahl an Plugins und eigene Befehle installiert.
 
 ## Benutzen
 
@@ -19,6 +19,21 @@ Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphi
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
+## Eigene Befehle
+
+`setup.sh` kopiert die Befehle aus `commands/` nach `~/.claude/commands/`, sie gelten dann in allen Projekten. Nach einer Änderung das Skript erneut starten.
+
+| Befehl | Muster | Wofür |
+|---|---|---|
+| `/team-sequential <Aufgabe>` | Sequential | Feste Schritte nacheinander: Analyse, Plan, Umsetzung, Test |
+| `/team-handoff <Aufgabe>` | Handoff | Abgabe an einen passenden Spezialisten |
+| `/team-orchestrator <Aufgabe>` | Orchestrator-Workers | Aufgabe zerlegen und parallel bearbeiten |
+| `/team-verifier <Aufgabe>` | Generator-Verifier | Einer baut, einer prüft, höchstens drei Runden |
+| `/team-groupchat <Frage>` | Group Chat | Rollen diskutieren eine Entscheidung, teuer |
+| `/team-blackboard <Aufgabe>` | Blackboard | Team arbeitet über die Datei `blackboard.md` |
+
+Die Befehle startest nur du, Claude ruft sie nicht von selbst auf.
+
 ## Claude Code von Hand installieren
 
 - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
@@ -28,7 +43,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code und die Plugins im aktuellen Projekt |
+| `setup.sh` | Installiert Claude Code, die Plugins im aktuellen Projekt und die eigenen Befehle |
+| `commands/` | Eigene Befehle für Multi-Agent-Abläufe |
 | `.claude/settings.json` | Rechte und eingeschaltete Plugins, gilt nur in diesem Repo |
 
 ## MCP-Server
