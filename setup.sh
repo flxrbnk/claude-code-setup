@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, und die Plugins und Befehle für alle Projekte auf diesem Rechner.
+# Installiert Claude Code, falls es fehlt, und die Plugins für alle Projekte auf diesem Rechner.
 set -e
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -31,7 +31,3 @@ done
 for p in "${plugins[@]}"; do
   claude plugin install "$p" --scope user
 done
-
-# Eigene Befehle für alle Projekte
-mkdir -p ~/.claude/commands
-cp "$(dirname "$0")"/commands/*.md ~/.claude/commands/
