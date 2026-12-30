@@ -34,6 +34,58 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 Die Befehle startest nur du, Claude ruft sie nicht von selbst auf.
 
+## Nützliche Befehle
+
+In Claude Code eingeben. `/` zeigt alle verfügbaren Befehle.
+
+**Überblick**
+
+| Befehl | Erklärung |
+|---|---|
+| `/context` | Zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen |
+| `/usage` | Zeigt, wie viel vom Kontingent verbraucht ist |
+| `/skills` | Listet die geladenen Skills auf |
+| `/plugin` | Plugins ansehen, ein- und ausschalten, installieren |
+| `/reload-plugins` | Übernimmt Änderungen an Plugins ohne Neustart |
+| `/hooks` | Zeigt die eingerichteten Hooks |
+| `/mcp` | MCP-Server ansehen und verbinden |
+| `/permissions` | Rechte ansehen und ändern |
+| `/doctor` | Sucht Fehler in der Einrichtung und schlägt Lösungen vor |
+
+**Beim Arbeiten**
+
+| Befehl | Erklärung |
+|---|---|
+| `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert |
+| `/diff` | Zeigt die bisherigen Änderungen |
+| `/code-review` | Prüft die aktuellen Änderungen auf Fehler |
+| `/rewind` | Setzt Gespräch oder Code auf einen früheren Stand zurück |
+| `/btw <Frage>` | Zwischenfrage, die nicht im Verlauf landet |
+| `/tasks` | Zeigt Hintergrundaufgaben und Subagenten |
+| `/init` | Legt eine `CLAUDE.md` für das Projekt an |
+
+**Kontingent sparen**
+
+| Befehl | Erklärung |
+|---|---|
+| `/clear` | Neues Gespräch mit leerem Kontext, sinnvoll bei jeder neuen Aufgabe |
+| `/compact` | Fasst den Verlauf zusammen und macht Platz |
+| `/resume` | Setzt ein früheres Gespräch fort |
+| `/model` | Wechselt das Modell |
+| `/effort` | Stellt ein, wie gründlich Claude nachdenkt |
+
+**Aus den Plugins**
+
+| Befehl | Erklärung |
+|---|---|
+| `/superpowers:brainstorming <Idee>` | Klärt die Idee und startet den Ablauf Design, Plan, Umsetzung |
+| `/mattpocock-skills:grill-me` | Interview, das Lücken im Plan findet |
+| `/mattpocock-skills:ask-matt` | Sagt, welcher Skill von Matt Pocock gerade passt |
+| `/ponytail:ponytail off` | Schaltet Ponytail für die Sitzung ab, `lite`, `full` und `ultra` stellen die Stärke ein |
+| `/ponytail:ponytail-review` | Prüft eine Änderung, auch auf unnötigen Code |
+| `/graphify:graphify .` | Baut eine Übersicht des Projekts |
+| `/impeccable:impeccable audit` | Prüft das Design eines Frontends |
+
 ## Claude Code von Hand installieren
 
 - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
@@ -64,9 +116,3 @@ MCP-Server werden pro Projekt eingerichtet. Für GitHub im jeweiligen Projekt ei
   }
 }
 ```
-
-## Prüfen
-
-In Claude Code zeigen `/permissions`, `/mcp` und `/skills`, was geladen wurde.
-
-`/context` zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen.
