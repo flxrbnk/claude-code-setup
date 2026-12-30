@@ -17,7 +17,7 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 `setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit `git status`, `git diff` und `git log` ohne Nachfrage ausführen, fragt vor `git push` und vor dem Lesen von Zertifikaten und Schlüsseln und liest keine `.env`-Dateien und nichts unter `secrets/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
+Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit `git status`, `git diff` und `git log` ohne Nachfrage ausführen, fragt vor `git push` und liest keine `.env`-Dateien und nichts in den Ordnern `secrets/` und `certificates/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
