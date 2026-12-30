@@ -11,7 +11,7 @@
 
 # Regeln
 
-- Antworte auf Deutsch.
+- Antworte auf Deutsch, kurz und ohne Füllsätze.
 - Nachfragen: Ist etwas unklar, frag nach, statt zu raten.
 - Einfach halten: Schreibe einfachen, schlanken Code ohne überflüssige Prüfungen.
 - Beim Auftrag bleiben: Ändere nur, was für die Aufgabe nötig ist.

@@ -6,12 +6,8 @@ marketplaces=(
   anthropics/claude-plugins-official
   anthropics/skills
   DietrichGebert/ponytail
-  multica-ai/andrej-karpathy-skills
   nextlevelbuilder/ui-ux-pro-max-skill
   Graphify-Labs/graphify
-  JuliusBrussee/caveman
-  addyosmani/agent-skills
-  Egonex-AI/Understand-Anything
   pbakaus/impeccable
 )
 
@@ -19,12 +15,8 @@ plugins=(
   mattpocock-skills@claude-plugins-official
   document-skills@anthropic-agent-skills
   ponytail@ponytail
-  andrej-karpathy-skills@karpathy-skills
   ui-ux-pro-max@ui-ux-pro-max-skill
   graphify@graphify
-  caveman@caveman
-  agent-skills@addy-agent-skills
-  understand-anything@understand-anything
   impeccable@impeccable
 )
 
