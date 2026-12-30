@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, und die Plugins für das Projekt, in dem das Skript gestartet wird.
+# Installiert Claude Code, falls es fehlt, und die Plugins und Befehle für alle Projekte auf diesem Rechner.
 set -e
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -25,11 +25,11 @@ plugins=(
 )
 
 for m in "${marketplaces[@]}"; do
-  claude plugin marketplace add "$m" --scope project
+  claude plugin marketplace add "$m" --scope user
 done
 
 for p in "${plugins[@]}"; do
-  claude plugin install "$p" --scope project
+  claude plugin install "$p" --scope user
 done
 
 # Eigene Befehle für alle Projekte

@@ -6,16 +6,16 @@ Ein Skript, das Claude Code, eine feste Auswahl an Plugins und eigene Befehle in
 
 Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphify).
 
-1. Repo einmal pro Rechner klonen: `git clone https://github.com/flxrbnk/claude-code-setup.git`
-2. Im Terminal in das Projekt wechseln, das die Plugins bekommen soll, und das Skript starten:
+Einmal pro Rechner im Terminal:
 
-   ```bash
-   /pfad/zu/claude-code-setup/setup.sh
-   ```
+```bash
+git clone https://github.com/flxrbnk/claude-code-setup.git
+./claude-code-setup/setup.sh
+```
 
-3. Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
+Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Es trägt sie auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript.
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
@@ -60,9 +60,9 @@ Die Befehle startest nur du, Claude ruft sie nicht von selbst auf.
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code, die Plugins im aktuellen Projekt und die eigenen Befehle |
+| `setup.sh` | Installiert Claude Code, die Plugins und die eigenen Befehle für den ganzen Rechner |
 | `commands/` | Eigene Befehle für Multi-Agent-Abläufe |
-| `.claude/settings.json` | Rechte und eingeschaltete Plugins, gilt nur in diesem Repo |
+| `.claude/settings.json` | Rechte, gelten nur in diesem Repo |
 
 ## MCP-Server
 
