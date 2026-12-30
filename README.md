@@ -11,7 +11,7 @@ In Claude Code einmalig:
 /plugin install dev-setup@flxrbnk
 ```
 
-Danach gibt es `/dev-setup:skills-auflisten` und den Subagenten `dev-setup:reviewer`.
+Danach gibt es `/dev-setup:skills-auflisten`, `/dev-setup:sprachpartner` und den Subagenten `dev-setup:reviewer`.
 
 Neuen Stand holen (im Terminal, danach Claude Code neu starten):
 
@@ -42,6 +42,7 @@ claude plugin update dev-setup@flxrbnk
 | `CLAUDE.md` | Regeln, die in jeder Sitzung gelten |
 | `.claude/settings.json` | Rechte: was erlaubt, nachgefragt oder verboten ist |
 | `.claude/skills/skills-auflisten/` | Skill, der alle Skills auflistet, Aufruf mit `/skills-auflisten` |
+| `.claude/skills/sprachpartner/` | Dialogpartner in einer Fremdsprache, Aufruf mit `/sprachpartner` |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
 | `.claude-plugin/` | Macht das Repo zum installierbaren Plugin |
 
