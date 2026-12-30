@@ -1,8 +1,9 @@
 {
   "name": "dev-setup",
-  "description": "Eigene Skills und Subagenten für mehrere Projekte",
-  "author": { "name": "flxrbnk" },
+  "description": "Eigene Skills für mehrere Projekte",
+  "author": {
+    "name": "flxrbnk"
+  },
   "repository": "https://github.com/flxrbnk/claude-code-setup",
-  "skills": "./.claude/skills/",
-  "agents": ["./.claude/agents/reviewer.md"]
+  "skills": "./.claude/skills/"
 }
