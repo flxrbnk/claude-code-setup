@@ -24,7 +24,7 @@ claude plugin update dev-setup@flxrbnk
 
 ## Fremde Plugins
 
-`setup.sh` installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, andrej-karpathy-skills, ui-ux-pro-max, graphify, caveman, agent-skills, understand-anything und impeccable.
+`setup.sh` installiert diese Plugins: mattpocock-skills, document-skills, ponytail, andrej-karpathy-skills, ui-ux-pro-max, graphify, caveman, agent-skills, understand-anything und impeccable.
 
 Voraussetzungen: Node.js (mehrere Plugins) und [uv](https://docs.astral.sh/uv/) (graphify).
 
