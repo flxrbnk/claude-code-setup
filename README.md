@@ -64,7 +64,7 @@ MCP-Server gehören nicht zum Plugin, sondern werden pro Projekt eingerichtet. F
 }
 ```
 
-Ohne den Server nutzt `bug-melden` die `gh`-CLI.
+`bug-melden` funktioniert nur in Projekten mit diesem Server.
 
 ## Prüfen
 
