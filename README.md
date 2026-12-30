@@ -68,3 +68,5 @@ MCP-Server werden pro Projekt eingerichtet. Für GitHub im jeweiligen Projekt ei
 ## Prüfen
 
 In Claude Code zeigen `/permissions`, `/mcp` und `/skills`, was geladen wurde.
+
+`/context` zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen.
