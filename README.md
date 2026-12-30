@@ -36,55 +36,20 @@ Die Befehle startest nur du, Claude ruft sie nicht von selbst auf.
 
 ## Nützliche Befehle
 
-In Claude Code eingeben. `/` zeigt alle verfügbaren Befehle.
-
-**Überblick**
-
 | Befehl | Erklärung |
 |---|---|
 | `/context` | Zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen |
 | `/usage` | Zeigt, wie viel vom Kontingent verbraucht ist |
+| `/plugin` | Plugins ansehen, ein- und ausschalten |
 | `/skills` | Listet die geladenen Skills auf |
-| `/plugin` | Plugins ansehen, ein- und ausschalten, installieren |
-| `/reload-plugins` | Übernimmt Änderungen an Plugins ohne Neustart |
 | `/hooks` | Zeigt die eingerichteten Hooks |
-| `/mcp` | MCP-Server ansehen und verbinden |
-| `/permissions` | Rechte ansehen und ändern |
-| `/doctor` | Sucht Fehler in der Einrichtung und schlägt Lösungen vor |
-
-**Beim Arbeiten**
-
-| Befehl | Erklärung |
-|---|---|
-| `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert |
-| `/diff` | Zeigt die bisherigen Änderungen |
-| `/code-review` | Prüft die aktuellen Änderungen auf Fehler |
-| `/rewind` | Setzt Gespräch oder Code auf einen früheren Stand zurück |
-| `/btw <Frage>` | Zwischenfrage, die nicht im Verlauf landet |
-| `/tasks` | Zeigt Hintergrundaufgaben und Subagenten |
-| `/init` | Legt eine `CLAUDE.md` für das Projekt an |
-
-**Kontingent sparen**
-
-| Befehl | Erklärung |
-|---|---|
-| `/clear` | Neues Gespräch mit leerem Kontext, sinnvoll bei jeder neuen Aufgabe |
+| `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/compact` | Fasst den Verlauf zusammen und macht Platz |
-| `/resume` | Setzt ein früheres Gespräch fort |
-| `/model` | Wechselt das Modell |
-| `/effort` | Stellt ein, wie gründlich Claude nachdenkt |
-
-**Aus den Plugins**
-
-| Befehl | Erklärung |
-|---|---|
+| `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert |
+| `/rewind` | Setzt Gespräch oder Code auf einen früheren Stand zurück |
 | `/superpowers:brainstorming <Idee>` | Klärt die Idee und startet den Ablauf Design, Plan, Umsetzung |
 | `/mattpocock-skills:grill-me` | Interview, das Lücken im Plan findet |
-| `/mattpocock-skills:ask-matt` | Sagt, welcher Skill von Matt Pocock gerade passt |
-| `/ponytail:ponytail off` | Schaltet Ponytail für die Sitzung ab, `lite`, `full` und `ultra` stellen die Stärke ein |
-| `/ponytail:ponytail-review` | Prüft eine Änderung, auch auf unnötigen Code |
-| `/graphify:graphify .` | Baut eine Übersicht des Projekts |
-| `/impeccable:impeccable audit` | Prüft das Design eines Frontends |
+| `/ponytail:ponytail off` | Schaltet Ponytail für die Sitzung ab |
 
 ## Claude Code von Hand installieren
 
