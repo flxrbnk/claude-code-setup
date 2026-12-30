@@ -1,65 +1,39 @@
 # claude-code-setup
 
-Setup für Claude Code: ein Skript, das Claude Code und Plugins installiert, und ein eigener Subagent als Plugin.
+Ein Skript, das Claude Code und eine feste Auswahl an Plugins installiert.
 
-## In anderen Projekten nutzen
-
-In Claude Code einmalig:
-
-```
-/plugin marketplace add flxrbnk/claude-code-setup
-/plugin install dev-setup@flxrbnk
-```
-
-Danach gibt es den Subagenten `dev-setup:reviewer`.
-
-Neuen Stand holen (im Terminal, danach Claude Code neu starten):
-
-```bash
-claude plugin marketplace update flxrbnk
-claude plugin update dev-setup@flxrbnk
-```
-
-`.claude/settings.json` gehört nicht zum Plugin und gilt nur in diesem Repo.
-
-## Fremde Plugins
-
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable.
+## Benutzen
 
 Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphify).
 
-Im Terminal im Ordner des Projekts starten, das sie bekommen soll:
+1. Repo einmal pro Rechner klonen: `git clone https://github.com/flxrbnk/claude-code-setup.git`
+2. Im Terminal in das Projekt wechseln, das die Plugins bekommen soll, und das Skript starten:
 
-```bash
-/pfad/zu/claude-code-setup/setup.sh
-```
+   ```bash
+   /pfad/zu/claude-code-setup/setup.sh
+   ```
 
-Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript. Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
+3. Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
-## Erweitern
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Es trägt sie auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript.
 
-- Neuer Skill: `.claude/skills/<name>/SKILL.md` anlegen und in `.claude-plugin/plugin.json` `"skills": "./.claude/skills/"` eintragen.
-- Neuer Subagent: Datei in `.claude/agents/` anlegen und in `.claude-plugin/plugin.json` unter `agents` eintragen.
+Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
-## Einrichten
+## Claude Code von Hand installieren
 
-1. Claude Code installieren:
-   - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
-   - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
-2. In diesem Ordner `claude` starten, anmelden und den Ordner bestätigen.
+- macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
+- Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
 
 ## Aufbau
 
 | Datei | Zweck |
 |---|---|
-| `.claude/settings.json` | Rechte und eingeschaltete Plugins |
-| `setup.sh` | Installiert Claude Code und fremde Plugins im aktuellen Projekt |
-| `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
-| `.claude-plugin/` | Macht das Repo zum installierbaren Plugin |
+| `setup.sh` | Installiert Claude Code und die Plugins im aktuellen Projekt |
+| `.claude/settings.json` | Rechte und eingeschaltete Plugins, gilt nur in diesem Repo |
 
 ## MCP-Server
 
-MCP-Server gehören nicht zum Plugin, sondern werden pro Projekt eingerichtet. Für GitHub im jeweiligen Projekt eine `.mcp.json` anlegen und `GITHUB_TOKEN` als Umgebungsvariable setzen:
+MCP-Server werden pro Projekt eingerichtet. Für GitHub im jeweiligen Projekt eine `.mcp.json` anlegen und `GITHUB_TOKEN` als Umgebungsvariable setzen:
 
 ```json
 {
