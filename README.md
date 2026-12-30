@@ -32,9 +32,8 @@ claude plugin update dev-setup@flxrbnk
 1. Claude Code installieren:
    - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
    - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
-2. Optional für den GitHub-MCP-Server: Umgebungsvariable `GITHUB_TOKEN` setzen.
-3. In diesem Ordner `claude` starten, anmelden und den Ordner bestätigen.
-4. In `CLAUDE.md` Projektbeschreibung und Befehle eintragen.
+2. In diesem Ordner `claude` starten, anmelden und den Ordner bestätigen.
+3. In `CLAUDE.md` Projektbeschreibung und Befehle eintragen.
 
 ## Aufbau
 
@@ -45,8 +44,27 @@ claude plugin update dev-setup@flxrbnk
 | `.claude/skills/bug-melden/` | Skill, Aufruf mit `/bug-melden` |
 | `.claude/skills/test-skill/` | Test-Skill, Aufruf mit `/test-skill` |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
-| `.mcp.json` | MCP-Server (GitHub), braucht `GITHUB_TOKEN` |
 | `.claude-plugin/` | Macht das Repo zum installierbaren Plugin |
+
+## MCP-Server
+
+MCP-Server gehören nicht zum Plugin, sondern werden pro Projekt eingerichtet. Für GitHub im jeweiligen Projekt eine `.mcp.json` anlegen und `GITHUB_TOKEN` als Umgebungsvariable setzen:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+Ohne den Server nutzt `bug-melden` die `gh`-CLI.
 
 ## Prüfen
 
