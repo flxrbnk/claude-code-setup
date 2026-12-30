@@ -18,6 +18,7 @@ Grundgerüst für Projekte mit Claude Code im Terminal.
 | `CLAUDE.md` | Regeln, die in jeder Sitzung gelten |
 | `.claude/settings.json` | Rechte: was erlaubt, nachgefragt oder verboten ist |
 | `.claude/skills/bug-melden/` | Skill, Aufruf mit `/bug-melden` |
+| `.claude/skills/test-skill/` | Test-Skill, Aufruf mit `/test-skill` |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
 | `.mcp.json` | MCP-Server (GitHub) |
 
