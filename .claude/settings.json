@@ -12,7 +12,13 @@
     "deny": [
       "Read(.env)",
       "Read(.env.*)",
-      "Read(secrets/**)"
+      "Read(secrets/**)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.crt)",
+      "Read(*.cer)",
+      "Read(*.p12)",
+      "Read(*.pfx)"
     ]
   }
 }
