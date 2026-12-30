@@ -15,6 +15,7 @@ marketplaces=(
 )
 
 plugins=(
+  superpowers@claude-plugins-official
   mattpocock-skills@claude-plugins-official
   document-skills@anthropic-agent-skills
   ponytail@ponytail

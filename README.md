@@ -15,7 +15,7 @@ Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphi
 
 3. Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Es trägt sie auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript.
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Es trägt sie auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
