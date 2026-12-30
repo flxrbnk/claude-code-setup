@@ -7,18 +7,18 @@
       "Bash(git log *)"
     ],
     "ask": [
-      "Bash(git push *)"
-    ],
-    "deny": [
-      "Read(.env)",
-      "Read(.env.*)",
-      "Read(secrets/**)",
+      "Bash(git push *)",
       "Read(*.pem)",
       "Read(*.key)",
       "Read(*.crt)",
       "Read(*.cer)",
       "Read(*.p12)",
       "Read(*.pfx)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)"
     ]
   }
 }

@@ -4,7 +4,7 @@ Ein Skript, das Claude Code und eine feste Auswahl an Plugins installiert.
 
 ## Benutzen
 
-Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphify).
+Voraussetzungen: Node.js (ponytail und `setup.sh`) und [uv](https://docs.astral.sh/uv/) (graphify).
 
 Einmal pro Rechner im Terminal:
 
@@ -16,6 +16,8 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 `setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
+
+Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit `git status`, `git diff` und `git log` ohne Nachfrage ausführen, fragt vor `git push` und vor dem Lesen von Zertifikaten und Schlüsseln und liest keine `.env`-Dateien und nichts unter `secrets/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
@@ -45,8 +47,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code und die Plugins für den ganzen Rechner |
-| `.claude/settings.json` | Rechte, gelten nur in diesem Repo |
+| `setup.sh` | Installiert Claude Code, Plugins und Rechte für den ganzen Rechner |
+| `.claude/settings.json` | Rechte, die `setup.sh` für den ganzen Rechner übernimmt |
 
 ## MCP-Server
 

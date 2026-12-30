@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, und die Plugins für alle Projekte auf diesem Rechner.
+# Installiert Claude Code, falls es fehlt, dazu Plugins und Rechte für alle Projekte auf diesem Rechner.
 set -e
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -31,3 +31,16 @@ done
 for p in "${plugins[@]}"; do
   claude plugin install "$p" --scope user
 done
+
+# Rechte aus .claude/settings.json zu den eigenen Einstellungen in ~/.claude/settings.json hinzufügen
+node - "$(dirname "$0")/.claude/settings.json" ~/.claude/settings.json <<'JS'
+const fs = require("fs");
+const [quelle, ziel] = process.argv.slice(2);
+const neu = JSON.parse(fs.readFileSync(quelle)).permissions;
+const settings = JSON.parse(fs.readFileSync(ziel));
+settings.permissions ??= {};
+for (const art in neu) {
+  settings.permissions[art] = [...new Set([...(settings.permissions[art] ?? []), ...neu[art]])];
+}
+fs.writeFileSync(ziel, JSON.stringify(settings, null, 2) + "\n");
+JS
