@@ -24,13 +24,19 @@ claude plugin update dev-setup@flxrbnk
 
 ## Fremde Plugins
 
-`setup.sh` installiert die Plugins `mattpocock-skills` und `ponytail` (braucht Node.js). Im Terminal im Ordner des Projekts starten, das sie bekommen soll:
+`setup.sh` installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, andrej-karpathy-skills, ui-ux-pro-max, graphify, caveman, agent-skills, understand-anything, impeccable und ecc.
+
+Voraussetzungen: Node.js (mehrere Plugins) und [uv](https://docs.astral.sh/uv/) (graphify).
+
+ECC belegt mit Abstand den meisten Kontext (rund 35.000 von 45.000 Tokens pro Sitzung) und wird ohne seine Hooks installiert. Abschalten im Projekt: `claude plugin disable ecc@ecc --scope project`.
+
+Im Terminal im Ordner des Projekts starten, das sie bekommen soll:
 
 ```bash
 /pfad/zu/claude-code-setup/setup.sh
 ```
 
-Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript. Weitere Plugins im Skript ergänzen.
+Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript. Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
 ## Erweitern
 
