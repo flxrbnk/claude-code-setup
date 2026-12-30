@@ -6,7 +6,7 @@
     {
       "name": "dev-setup",
       "source": "./",
-      "description": "Eigene Skills für mehrere Projekte"
+      "description": "Eigene Skills und Subagenten für mehrere Projekte"
     }
   ]
 }
