@@ -24,7 +24,7 @@ claude plugin update dev-setup@flxrbnk
 
 ## Fremde Plugins
 
-`setup.sh` installiert diese Plugins: mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable.
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable.
 
 Voraussetzungen: Node.js (ponytail) und [uv](https://docs.astral.sh/uv/) (graphify).
 

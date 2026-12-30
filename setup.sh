@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Installiert die Plugins für das Projekt, in dem das Skript gestartet wird.
+# Installiert Claude Code, falls es fehlt, und die Plugins für das Projekt, in dem das Skript gestartet wird.
 set -e
+
+export PATH="$HOME/.local/bin:$PATH"
+command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
 marketplaces=(
   anthropics/claude-plugins-official
