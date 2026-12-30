@@ -34,12 +34,6 @@
         "repo": "DietrichGebert/ponytail"
       }
     },
-    "ecc": {
-      "source": {
-        "source": "github",
-        "repo": "affaan-m/ECC"
-      }
-    },
     "karpathy-skills": {
       "source": {
         "source": "github",
@@ -94,7 +88,6 @@
     "caveman@caveman": true,
     "agent-skills@addy-agent-skills": true,
     "understand-anything@understand-anything": true,
-    "impeccable@impeccable": true,
-    "ecc@ecc": true
+    "impeccable@impeccable": true
   }
 }

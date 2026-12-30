@@ -6,7 +6,6 @@ marketplaces=(
   anthropics/claude-plugins-official
   anthropics/skills
   DietrichGebert/ponytail
-  affaan-m/ECC
   multica-ai/andrej-karpathy-skills
   nextlevelbuilder/ui-ux-pro-max-skill
   Graphify-Labs/graphify
@@ -37,6 +36,3 @@ done
 for p in "${plugins[@]}"; do
   claude plugin install "$p" --scope project
 done
-
-# ECC ohne seine Hooks, die sonst bei fast jedem Schritt mitlaufen
-claude plugin install ecc@ecc --scope project --config hooks_enabled=false
