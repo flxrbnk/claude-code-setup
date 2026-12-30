@@ -22,6 +22,16 @@ claude plugin update dev-setup@flxrbnk
 
 `CLAUDE.md` und `.claude/settings.json` gehören nicht zum Plugin und gelten nur in diesem Repo.
 
+## Fremde Plugins
+
+`setup.sh` installiert die Plugins `mattpocock-skills` und `ponytail` (braucht Node.js). Im Terminal im Ordner des Projekts starten, das sie bekommen soll:
+
+```bash
+/pfad/zu/claude-code-setup/setup.sh
+```
+
+Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts ein. Der Eintrag allein schaltet sie nur ein, heruntergeladen werden sie erst durch das Skript. Weitere Plugins im Skript ergänzen.
+
 ## Erweitern
 
 - Neuer Skill: `.claude/skills/<name>/SKILL.md` anlegen, wird automatisch gefunden.
@@ -40,7 +50,8 @@ claude plugin update dev-setup@flxrbnk
 | Datei | Zweck |
 |---|---|
 | `CLAUDE.md` | Regeln, die in jeder Sitzung gelten |
-| `.claude/settings.json` | Rechte: was erlaubt, nachgefragt oder verboten ist |
+| `.claude/settings.json` | Rechte und eingeschaltete Plugins |
+| `setup.sh` | Installiert fremde Plugins im aktuellen Projekt |
 | `.claude/skills/skills-auflisten/` | Skill, der alle Skills auflistet, Aufruf mit `/skills-auflisten` |
 | `.claude/skills/sprachpartner/` | Dialogpartner in einer Fremdsprache, Aufruf mit `/sprachpartner` |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
