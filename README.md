@@ -20,7 +20,7 @@ claude plugin marketplace update flxrbnk
 claude plugin update dev-setup@flxrbnk
 ```
 
-`CLAUDE.md` und `.claude/settings.json` gehören nicht zum Plugin und gelten nur in diesem Repo.
+`.claude/settings.json` gehört nicht zum Plugin und gilt nur in diesem Repo.
 
 ## Fremde Plugins
 
@@ -47,13 +47,11 @@ Das Skript trägt die Plugins auch in die `.claude/settings.json` des Projekts e
    - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
    - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
 2. In diesem Ordner `claude` starten, anmelden und den Ordner bestätigen.
-3. In `CLAUDE.md` Projektbeschreibung und Befehle eintragen.
 
 ## Aufbau
 
 | Datei | Zweck |
 |---|---|
-| `CLAUDE.md` | Regeln, die in jeder Sitzung gelten |
 | `.claude/settings.json` | Rechte und eingeschaltete Plugins |
 | `setup.sh` | Installiert fremde Plugins im aktuellen Projekt |
 | `.claude/skills/feature/` | Feature planen, freigeben, umsetzen und prüfen lassen, Aufruf mit `/feature <Beschreibung>` |
