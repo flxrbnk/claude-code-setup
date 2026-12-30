@@ -11,7 +11,7 @@ In Claude Code einmalig:
 /plugin install dev-setup@flxrbnk
 ```
 
-Danach gibt es `/dev-setup:bug-melden`, `/dev-setup:test-skill` und den Subagenten `dev-setup:reviewer`.
+Danach gibt es `/dev-setup:test-skill` und den Subagenten `dev-setup:reviewer`.
 
 Neuen Stand holen (im Terminal, danach Claude Code neu starten):
 
@@ -41,7 +41,6 @@ claude plugin update dev-setup@flxrbnk
 |---|---|
 | `CLAUDE.md` | Regeln, die in jeder Sitzung gelten |
 | `.claude/settings.json` | Rechte: was erlaubt, nachgefragt oder verboten ist |
-| `.claude/skills/bug-melden/` | Skill, Aufruf mit `/bug-melden` |
 | `.claude/skills/test-skill/` | Test-Skill, Aufruf mit `/test-skill` |
 | `.claude/agents/reviewer.md` | Subagent, der nur lesen darf |
 | `.claude-plugin/` | Macht das Repo zum installierbaren Plugin |
@@ -63,8 +62,6 @@ MCP-Server gehören nicht zum Plugin, sondern werden pro Projekt eingerichtet. F
   }
 }
 ```
-
-`bug-melden` funktioniert nur in Projekten mit diesem Server.
 
 ## Prüfen
 
