@@ -22,6 +22,7 @@
       "Bash(git show *)",
       "Bash(git blame *)",
       "Bash(git diff *)",
+      "Bash(*review-package*)",
       "Bash(env)",
       "Bash(printenv *)",
       "Bash(export -p)",
