@@ -4,7 +4,7 @@ Ein Skript, das Claude Code, eine feste Auswahl an Skills (als Plugins) und Eins
 
 ## Benutzen
 
-Voraussetzungen: Node.js (ponytail, caveman und `setup.sh`) und [uv](https://docs.astral.sh/uv/) (graphify).
+Voraussetzungen: Node.js (ponytail, caveman und `setup.sh`) und für die Skills [uv](https://docs.astral.sh/uv/) (graphify). Fehlt uv, bricht `setup.sh` ab und zeigt den Installationsbefehl.
 
 Einmal pro Rechner im Terminal:
 

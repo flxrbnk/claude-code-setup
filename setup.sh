@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Installiert Claude Code, falls es fehlt, und auf Nachfrage Skills und Einstellungen für alle Projekte auf diesem Rechner.
 set -e
+export PATH="$HOME/.local/bin:$PATH"
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
+if [[ $skills == [jJ]* ]] && ! command -v uv >/dev/null; then
+  echo "Fehler: uv fehlt, die Skills brauchen es (graphify). Installiere es und starte setup.sh neu:" >&2
+  echo "  curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
+  exit 1
+fi
+
 read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installiert nichts selbst [j/n] " firma
 
 repo=$(dirname "$0")
@@ -22,7 +29,6 @@ if [[ ${#einstellungen[@]} -gt 0 && -f ~/.claude/settings.json ]]; then
   read -p "Mergen oder überschreiben? [m/u] " modus
 fi
 
-export PATH="$HOME/.local/bin:$PATH"
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
 # Die Sandbox braucht unter Linux bubblewrap und socat
