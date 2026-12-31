@@ -1,6 +1,6 @@
 # claude-code-setup
 
-Ein Skript, das Claude Code und eine feste Auswahl an Plugins installiert.
+Ein Skript, das Claude Code, eine feste Auswahl an Skills (als Plugins) und Einstellungen installiert.
 
 ## Benutzen
 
@@ -13,11 +13,17 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 ./claude-code-setup/setup.sh
 ```
 
+Das Skript fragt zuerst, ob es die Skills und ob es die Einstellungen installieren soll. Mit `j` antworten für ja.
+
 Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux).
 
-Außerdem fügt es `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
+**Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
+
+Ohne die Einstellungen läuft caveman in jeder Sitzung automatisch mit.
+
+**Einstellungen:** Das Skript fügt `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
@@ -69,7 +75,7 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code, Plugins und Einstellungen für den ganzen Rechner |
+| `setup.sh` | Installiert Claude Code und auf Nachfrage Skills und Einstellungen für den ganzen Rechner |
 | `.claude/settings.json` | Einstellungen, die `setup.sh` für den ganzen Rechner übernimmt |
 
 ## MCP-Server

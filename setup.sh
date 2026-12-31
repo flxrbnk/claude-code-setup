@@ -1,13 +1,37 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, dazu Plugins und Einstellungen für alle Projekte auf diesem Rechner.
+# Installiert Claude Code, falls es fehlt, und auf Nachfrage Skills und Einstellungen für alle Projekte auf diesem Rechner.
 set -e
+
+read -p "Skills (Plugins) installieren? [j/n] " skills
+read -p "Einstellungen (Sperren, Sandbox) installieren? [j/n] " einstellungen
 
 export PATH="$HOME/.local/bin:$PATH"
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
-# Die Sandbox braucht unter Linux bubblewrap und socat
-if [[ $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
-  sudo apt-get install -y bubblewrap socat
+if [[ $einstellungen == [jJ]* ]]; then
+  # Die Sandbox braucht unter Linux bubblewrap und socat
+  if [[ $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+    sudo apt-get install -y bubblewrap socat
+  fi
+
+  # .claude/settings.json in die eigenen Einstellungen in ~/.claude/settings.json einfügen
+  mkdir -p ~/.claude
+  [[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
+  node - "$(dirname "$0")/.claude/settings.json" ~/.claude/settings.json <<'JS'
+const fs = require("fs");
+const [quelle, ziel] = process.argv.slice(2);
+const lies = (datei) => JSON.parse(fs.readFileSync(datei));
+
+function mische(alt, neu) {
+  if (Array.isArray(neu)) return [...new Set([...(alt ?? []), ...neu])];
+  if (typeof neu !== "object") return neu;
+  const ergebnis = { ...alt };
+  for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
+  return ergebnis;
+}
+
+fs.writeFileSync(ziel, JSON.stringify(mische(lies(ziel), lies(quelle)), null, 2) + "\n");
+JS
 fi
 
 marketplaces=(
@@ -31,30 +55,15 @@ plugins=(
   caveman@caveman
 )
 
-for m in "${marketplaces[@]}"; do
-  claude plugin marketplace add "$m" --scope user
-done
+if [[ $skills == [jJ]* ]]; then
+  for m in "${marketplaces[@]}"; do
+    claude plugin marketplace add "$m" --scope user
+  done
 
-for p in "${plugins[@]}"; do
-  claude plugin install "$p" --scope user
-done
+  for p in "${plugins[@]}"; do
+    claude plugin install "$p" --scope user
+  done
 
-# .claude/settings.json in die eigenen Einstellungen in ~/.claude/settings.json einfügen
-node - "$(dirname "$0")/.claude/settings.json" ~/.claude/settings.json <<'JS'
-const fs = require("fs");
-const [quelle, ziel] = process.argv.slice(2);
-const lies = (datei) => JSON.parse(fs.readFileSync(datei));
-
-function mische(alt, neu) {
-  if (Array.isArray(neu)) return [...new Set([...(alt ?? []), ...neu])];
-  if (typeof neu !== "object") return neu;
-  const ergebnis = { ...alt };
-  for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
-  return ergebnis;
-}
-
-fs.writeFileSync(ziel, JSON.stringify(mische(lies(ziel), lies(quelle)), null, 2) + "\n");
-JS
-
-# Graphify kann sich in der Sandbox nicht selbst installieren
-uv tool install graphifyy
+  # Graphify kann sich in der Sandbox nicht selbst installieren
+  uv tool install graphifyy
+fi
