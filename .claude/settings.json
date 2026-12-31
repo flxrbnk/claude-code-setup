@@ -16,8 +16,5 @@
       "Read(**/certificates/**)",
       "Read(**/Certificates/**)"
     ]
-  },
-  "sandbox": {
-    "enabled": true
   }
 }

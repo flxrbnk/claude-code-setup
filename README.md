@@ -19,13 +19,6 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit `git status`, `git diff` und `git log` ohne Nachfrage ausführen, fragt vor `git push` und liest keine `.env`-Dateien und nichts in den Ordnern `secrets/` und `certificates/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
-Zusätzlich schaltet es die [Sandbox](https://code.claude.com/docs/en/sandboxing) ein. Shell-Befehle von Claude kommen damit auch über Umwege wie `grep -r` oder eigene Skripte nicht an die gesperrten Dateien, schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
-
-- Läuft die Sandbox? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
-- Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
-- `git add -A` kann in der Sandbox scheitern, einzelne Dateien hinzufügen geht.
-- `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
-
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
 ## Nützliche Befehle
@@ -54,8 +47,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code, Plugins, Rechte und Sandbox für den ganzen Rechner |
-| `.claude/settings.json` | Rechte und Sandbox, die `setup.sh` für den ganzen Rechner übernimmt |
+| `setup.sh` | Installiert Claude Code, Plugins und Rechte für den ganzen Rechner |
+| `.claude/settings.json` | Rechte, die `setup.sh` für den ganzen Rechner übernimmt |
 
 ## MCP-Server
 
