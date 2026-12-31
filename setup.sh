@@ -4,6 +4,10 @@ set -e
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
 
+if [[ -f ~/.claude/settings.json ]]; then
+  echo "Achtung: Ein Ja bei den Einstellungen überschreibt deine bisherige ~/.claude/settings.json. Nur die Plugin-Einträge bleiben."
+fi
+
 # Jede Datei in settings/ ist einzeln wählbar
 einstellungen=()
 for datei in "$(dirname "$0")"/settings/*.json; do
