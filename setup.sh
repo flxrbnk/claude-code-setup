@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, dazu Plugins, Rechte und Sandbox für alle Projekte auf diesem Rechner.
+# Installiert Claude Code, falls es fehlt, dazu Plugins und Einstellungen für alle Projekte auf diesem Rechner.
 set -e
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -37,16 +37,19 @@ for p in "${plugins[@]}"; do
   claude plugin install "$p" --scope user
 done
 
-# Rechte und Sandbox aus .claude/settings.json zu den eigenen Einstellungen in ~/.claude/settings.json hinzufügen
+# .claude/settings.json in die eigenen Einstellungen in ~/.claude/settings.json einfügen
 node - "$(dirname "$0")/.claude/settings.json" ~/.claude/settings.json <<'JS'
 const fs = require("fs");
 const [quelle, ziel] = process.argv.slice(2);
-const neu = JSON.parse(fs.readFileSync(quelle));
-const settings = JSON.parse(fs.readFileSync(ziel));
-settings.permissions ??= {};
-for (const art in neu.permissions) {
-  settings.permissions[art] = [...new Set([...(settings.permissions[art] ?? []), ...neu.permissions[art]])];
+const lies = (datei) => JSON.parse(fs.readFileSync(datei));
+
+function mische(alt, neu) {
+  if (Array.isArray(neu)) return [...new Set([...(alt ?? []), ...neu])];
+  if (typeof neu !== "object") return neu;
+  const ergebnis = { ...alt };
+  for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
+  return ergebnis;
 }
-settings.sandbox = { ...settings.sandbox, ...neu.sandbox };
-fs.writeFileSync(ziel, JSON.stringify(settings, null, 2) + "\n");
+
+fs.writeFileSync(ziel, JSON.stringify(mische(lies(ziel), lies(quelle)), null, 2) + "\n");
 JS

@@ -1,8 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
     "deny": [
       "Bash(git *)",
+      "Read(**/.git)",
+      "Read(**/.git/**)",
+      "Read(**/.gitmodules)",
+      "Read(~/.gitconfig)",
+      "Read(~/.config/git/**)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/secrets/**)",
@@ -11,6 +17,18 @@
     ]
   },
   "sandbox": {
-    "enabled": true
-  }
+    "enabled": true,
+    "filesystem": {
+      "allowRead": [
+        "~/.local/bin",
+        "~/.local/share/uv",
+        "~/.nvm",
+        "~/.pyenv",
+        "~/.cargo/bin",
+        "~/.cargo/registry",
+        "~/.rustup"
+      ]
+    }
+  },
+  "includeGitInstructions": false
 }

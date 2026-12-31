@@ -17,12 +17,18 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 `setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit keine Git-Befehle ausführen und liest keine `.env`-Dateien und nichts in den Ordnern `secrets/` und `certificates/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
+Außerdem fügt es `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
 
-Zusätzlich schaltet es die [Sandbox](https://code.claude.com/docs/en/sandboxing) ein. Shell-Befehle von Claude kommen damit auch über Umwege wie `grep -r` oder eigene Skripte nicht an die gesperrten Dateien, schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
+- **Git ist gesperrt**, damit Origin-URL, Autoren und Commit-Nachrichten nicht ans Modell gehen: keine Git-Befehle, kein Lesen von `.git`, `.gitmodules` und der eigenen Git-Konfiguration, kein Git-Status zum Sitzungsstart.
+- **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
+- **Lesen nur im Projekt:** Andere Ordner mit `/add-dir` freigeben.
+- **[Sandbox](https://code.claude.com/docs/en/sandboxing):** Die Sperren gelten auch für Shell-Befehle und Skripte. Sie schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
 
-- Läuft die Sandbox? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
+Zur Sandbox:
+
+- Läuft sie? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
 - Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
+- Wird ein Programm aus dem Home-Ordner nicht gefunden, seinen Ordner unter `sandbox.filesystem.allowRead` ergänzen.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
@@ -53,8 +59,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 
 | Datei | Zweck |
 |---|---|
-| `setup.sh` | Installiert Claude Code, Plugins, Rechte und Sandbox für den ganzen Rechner |
-| `.claude/settings.json` | Rechte und Sandbox, die `setup.sh` für den ganzen Rechner übernimmt |
+| `setup.sh` | Installiert Claude Code, Plugins und Einstellungen für den ganzen Rechner |
+| `.claude/settings.json` | Einstellungen, die `setup.sh` für den ganzen Rechner übernimmt |
 
 ## MCP-Server
 
