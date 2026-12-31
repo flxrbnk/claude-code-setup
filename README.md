@@ -1,22 +1,10 @@
 # claude-code-setup
 
-Ein Skript, das Claude Code, eine feste Auswahl an Skills (als Plugins) und Einstellungen installiert.
-
-## Benutzen
-
-Voraussetzung: Node.js (ponytail, caveman und `setup.sh`).
-
-Einmal pro Rechner im Terminal:
+`setup.sh` installiert Claude Code, eine feste Auswahl an Skills und Einstellungen.
 
 ```bash
 git clone https://github.com/flxrbnk/claude-code-setup.git
 ```
-
-`setup.sh` installiert zuerst Claude Code, falls es fehlt (macOS / Linux). Dann fragt es, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
-
-Das Skript trägt `~/.local/bin` in `~/.bashrc` (oder `~/.zshrc`) ein, damit das Terminal `claude` findet. Danach ein neues Terminal öffnen und Claude Code mit `claude` starten, beim ersten Mal anmelden.
-
-Der Firma-Modus sperrt Zertifikate, Geheimnisse, die Origin-URL und das Internet für Claude. Installationsbefehle führt man dann selbst aus.
 
 ## Nützliche Befehle
 
