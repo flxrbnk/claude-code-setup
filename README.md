@@ -4,7 +4,7 @@ Ein Skript, das Claude Code, eine feste Auswahl an Skills (als Plugins) und Eins
 
 ## Benutzen
 
-Voraussetzungen: Node.js (ponytail, caveman und `setup.sh`) und für die Skills [uv](https://docs.astral.sh/uv/) (graphify). Fehlt uv, bricht `setup.sh` ab und zeigt den Installationsbefehl.
+Voraussetzung: Node.js (ponytail, caveman und `setup.sh`).
 
 Einmal pro Rechner im Terminal:
 
@@ -13,13 +13,11 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 ./claude-code-setup/setup.sh
 ```
 
-Das Skript fragt zuerst, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
+`setup.sh` installiert zuerst Claude Code, falls es fehlt (macOS / Linux). Dann fragt es, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
 
-Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
+Danach ein neues Terminal öffnen und Claude Code mit `claude` starten, beim ersten Mal anmelden.
 
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux).
-
-**Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
+**Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. Für graphify installiert es auch [uv](https://docs.astral.sh/uv/), falls es fehlt. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
 **Einstellungen:** Das Skript schreibt die gewählten Dateien in `~/.claude/settings.json`, sie gelten dann in allen Projekten. Gibt es die Datei schon, fragt es:
 
