@@ -10,11 +10,14 @@
       "Bash(git push *)"
     ],
     "deny": [
-      "Read(.env)",
-      "Read(.env.*)",
-      "Read(secrets/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/secrets/**)",
       "Read(**/certificates/**)",
       "Read(**/Certificates/**)"
     ]
+  },
+  "sandbox": {
+    "enabled": true
   }
 }
