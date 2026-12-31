@@ -21,7 +21,12 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 **Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-**Einstellungen:** Das Skript **überschreibt** `~/.claude/settings.json` mit den gewählten Dateien. Eigene Einträge dort gehen verloren, nur die Plugin-Einträge bleiben. Wählt man keine Datei, bleibt alles, wie es ist. Die Einstellungen gelten in allen Projekten.
+**Einstellungen:** Das Skript schreibt die gewählten Dateien in `~/.claude/settings.json`, sie gelten dann in allen Projekten. Gibt es die Datei schon, fragt es:
+
+- **Mergen:** Eigene Einträge bleiben, die neuen kommen dazu. Bei gleichen Einzelwerten gewinnt die neue Datei. Regeln, die hier entfernt wurden, muss man dort von Hand löschen.
+- **Überschreiben:** Eigene Einträge gehen verloren, nur die Plugin-Einträge bleiben.
+
+Zur Auswahl stehen:
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
 - `restricted`: Lesesperren und Sandbox, siehe unten.
@@ -45,7 +50,7 @@ Zur Sandbox:
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
 - Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands`.
-- Eigene Ausnahmen in `settings/restricted.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Lauf weg.
+- Eigene Ausnahmen in `settings/restricted.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Überschreiben weg.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
