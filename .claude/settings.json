@@ -2,6 +2,9 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "blockReadsOutsideWorkingDirectories": true,
+    "additionalDirectories": [
+      "~/.claude/plugins/cache/claude-plugins-official/superpowers"
+    ],
     "deny": [
       "Bash(git remote *)",
       "Bash(git config *)",
@@ -12,6 +15,9 @@
       "Bash(git ls-remote *)",
       "Bash(git submodule *)",
       "Bash(git reflog *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git blame *)",
       "Read(**/.git/**/config)",
       "Read(**/.git/**/FETCH_HEAD)",
       "Read(**/.git/**/logs/**)",
@@ -22,17 +28,15 @@
       "Read(**/.env.*)",
       "Read(**/secrets/**)",
       "Read(**/certificates/**)",
-      "Read(**/Certificates/**)"
+      "Read(**/Certificates/**)",
+      "Edit(~/.claude/plugins/**)"
     ]
   },
   "sandbox": {
     "enabled": true,
     "excludedCommands": [
       "git status *",
-      "git log *",
       "git diff *",
-      "git show *",
-      "git blame *",
       "git branch *",
       "git add *",
       "git commit *",
@@ -44,7 +48,8 @@
       "git rev-parse *",
       "git merge-base *",
       "git ls-files *",
-      "git worktree *"
+      "git worktree *",
+      "*/subagent-driven-development/scripts/*"
     ],
     "filesystem": {
       "allowRead": [
