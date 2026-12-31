@@ -101,4 +101,9 @@ if [[ $skills == [jJ]* ]]; then
   uv tool install graphifyy
 fi
 
+if [[ -f ~/.claude/settings.json ]]; then
+  echo "Deine ~/.claude/settings.json:"
+  cat ~/.claude/settings.json
+fi
+
 echo "Fertig. Jetzt ein neues Terminal öffnen oder hier ausführen: source $rc"
