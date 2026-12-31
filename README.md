@@ -47,6 +47,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 | `/plugin` | Plugins ansehen, ein- und ausschalten |
 | `/skills` | Listet die geladenen Skills auf |
 | `/hooks` | Zeigt die eingerichteten Hooks |
+| `/sandbox` | Zeigt, ob die Sandbox läuft und was fehlt |
+| `/add-dir <Ordner>` | Gibt einen Ordner außerhalb des Projekts frei |
 | `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/compact` | Fasst den Verlauf zusammen und macht Platz |
 | `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert |
@@ -54,6 +56,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 | `/superpowers:brainstorming <Idee>` | Klärt die Idee und startet den Ablauf Design, Plan, Umsetzung |
 | `/mattpocock-skills:grill-me` | Interview, das Lücken im Plan findet |
 | `/ponytail:ponytail off` | Schaltet Ponytail für die Sitzung ab |
+| `/caveman:caveman` | Extrem knappe Antworten, „normal mode“ schaltet es wieder ab |
+| `/graphify:graphify .` | Baut eine Übersicht des Projekts, `/graphify:graphify query "<Frage>"` fragt sie ab |
 
 ## Claude Code von Hand installieren
 
