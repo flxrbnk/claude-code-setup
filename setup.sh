@@ -16,21 +16,25 @@ read -p "Skills (Plugins) installieren? [j/n] " skills
 read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installiert nichts selbst [j/n] " firma
 
 repo=$(dirname "$0")
-einstellungen=()
-if [[ $firma == [jJ]* ]]; then einstellungen+=("$repo/firma/settings.json"); fi
+ja=()
+nein=()
+if [[ $firma == [jJ]* ]]; then ja+=("$repo/firma/settings.json"); else nein+=("$repo/firma/settings.json"); fi
 
-# Jede Datei in settings/ ist einzeln wählbar
+# Jede Datei in settings/ ist einzeln wählbar, ein Nein entfernt sie wieder
 for datei in "$repo"/settings/*.json; do
   read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
-  if [[ $antwort == [jJ]* ]]; then einstellungen+=("$datei"); fi
+  if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); else nein+=("$datei"); fi
 done
 
-if [[ ${#einstellungen[@]} -gt 0 && -f ~/.claude/settings.json ]]; then
-  echo "Es gibt schon eine ~/.claude/settings.json."
-  echo "  m = mergen: deine Einträge bleiben, die neuen kommen dazu"
-  echo "  u = überschreiben: deine Einträge gehen verloren, nur die Plugin-Einträge bleiben"
-  read -p "Mergen oder überschreiben? [m/u] " modus
-  modus=${modus:-m}
+if [[ -f ~/.claude/settings.json ]]; then
+  modus=m
+  if [[ ${#ja[@]} -gt 0 ]]; then
+    echo "Es gibt schon eine ~/.claude/settings.json."
+    echo "  m = mergen: deine eigenen Einträge bleiben, Ja fügt hinzu, Nein entfernt"
+    echo "  u = überschreiben: deine eigenen Einträge gehen verloren, nur die Plugin-Einträge bleiben"
+    read -p "Mergen oder überschreiben? [m/u] " modus
+    modus=${modus:-m}
+  fi
 fi
 
 # Die Sandbox braucht unter Linux bubblewrap und socat
@@ -38,14 +42,17 @@ if [[ $firma == [jJ]* && $(uname) == Linux ]] && ! { command -v bwrap && command
   sudo apt-get install -y bubblewrap socat
 fi
 
-# Die gewählten Dateien in ~/.claude/settings.json schreiben
-if [[ ${#einstellungen[@]} -gt 0 ]]; then
+# Die gewählten Dateien in ~/.claude/settings.json eintragen, die abgelehnten entfernen
+if [[ ${#ja[@]} -gt 0 || -f ~/.claude/settings.json ]]; then
   mkdir -p ~/.claude
   [[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
-  node - "$modus" ~/.claude/settings.json "${einstellungen[@]}" <<'JS'
+  node - "$modus" ~/.claude/settings.json "${ja[@]}" -- "${nein[@]}" <<'JS'
 const fs = require("fs");
-const [modus, ziel, ...quellen] = process.argv.slice(2);
+const [modus, ziel, ...dateien] = process.argv.slice(2);
 const lies = (datei) => JSON.parse(fs.readFileSync(datei));
+const grenze = dateien.indexOf("--");
+const ja = dateien.slice(0, grenze).map(lies);
+const nein = dateien.slice(grenze + 1).map(lies);
 
 function mische(alt, neu) {
   if (Array.isArray(neu)) return [...new Set([...(alt ?? []), ...neu])];
@@ -55,18 +62,34 @@ function mische(alt, neu) {
   return ergebnis;
 }
 
+function entferne(alt, weg) {
+  if (Array.isArray(alt)) return alt.filter((x) => !weg.includes(x));
+  if (typeof alt !== "object") return alt === weg ? {} : alt;
+  const ergebnis = { ...alt };
+  for (const name in weg) {
+    if (!(name in alt)) continue;
+    ergebnis[name] = entferne(alt[name], weg[name]);
+    if (typeof ergebnis[name] === "object" && !Object.keys(ergebnis[name]).length) delete ergebnis[name];
+  }
+  return ergebnis;
+}
+
 const alt = lies(ziel);
 const { enabledPlugins, extraKnownMarketplaces } = alt;
-const basis = /^u/i.test(modus) ? { enabledPlugins, extraKnownMarketplaces } : alt;
-const neu = quellen.map(lies).reduce(mische, basis);
-fs.writeFileSync(ziel, JSON.stringify(neu, null, 2) + "\n");
+const basis = /^u/i.test(modus) ? { enabledPlugins, extraKnownMarketplaces } : nein.reduce(entferne, alt);
+fs.writeFileSync(ziel, JSON.stringify(ja.reduce(mische, basis), null, 2) + "\n");
 JS
 fi
 
 # Die CLAUDE.md für den Firma-Modus liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
+zeile="@~/.claude/firma.md"
 if [[ $firma == [jJ]* ]]; then
   cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
-  grep -qsxF "@~/.claude/firma.md" ~/.claude/CLAUDE.md || printf '\n@~/.claude/firma.md\n' >> ~/.claude/CLAUDE.md
+  grep -qsxF "$zeile" ~/.claude/CLAUDE.md || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
+elif [[ -f ~/.claude/firma.md ]]; then
+  rm ~/.claude/firma.md
+  rest=$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)
+  printf '%s\n' "$rest" > ~/.claude/CLAUDE.md
 fi
 
 marketplaces=(
