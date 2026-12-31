@@ -37,6 +37,18 @@
       "Read(**/secrets/**)",
       "Read(**/certificates/**)",
       "Read(**/Certificates/**)",
+      "Read(**/*[Jj]enkinsfile*)",
+      "Read(**/.jenkins/**)",
+      "Read(**/jenkins/**)",
+      "Read(**/*.gitlab-ci*)",
+      "Read(**/.gitlab/**)",
+      "Read(**/.github/workflows/**)",
+      "Read(**/.github/actions/**)",
+      "Read(**/azure-pipelines*)",
+      "Read(**/bitbucket-pipelines*)",
+      "Read(**/.circleci/**)",
+      "Read(**/.travis.yml)",
+      "Read(**/.drone.yml)",
       "Edit(~/.claude/plugins/**)"
     ]
   },
