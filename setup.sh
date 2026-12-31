@@ -125,6 +125,9 @@ if [[ $skills == [jJ]* ]]; then
   # Graphify braucht uv und kann sich in der Sandbox nicht selbst installieren
   command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
   uv tool install graphifyy
+
+  # Impeccable lädt sein Programm beim ersten Aufruf nach ~/.impeccable/bin, in der Sandbox ginge das nicht
+  "$(ls -dt ~/.claude/plugins/cache/impeccable/impeccable/*/skills/impeccable/scripts/impeccable | head -1)" engine-probe
 fi
 
 # Nach dem Mergen das Ergebnis zeigen

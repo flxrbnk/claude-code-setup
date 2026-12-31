@@ -95,7 +95,8 @@
         "~/.pyenv",
         "~/.cargo/bin",
         "~/.cargo/registry",
-        "~/.rustup"
+        "~/.rustup",
+        "~/.impeccable/bin"
       ]
     }
   }
