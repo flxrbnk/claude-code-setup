@@ -17,6 +17,7 @@ marketplaces=(
   nextlevelbuilder/ui-ux-pro-max-skill
   Graphify-Labs/graphify
   pbakaus/impeccable
+  JuliusBrussee/caveman
 )
 
 plugins=(
@@ -27,6 +28,7 @@ plugins=(
   ui-ux-pro-max@ui-ux-pro-max-skill
   graphify@graphify
   impeccable@impeccable
+  caveman@caveman
 )
 
 for m in "${marketplaces[@]}"; do

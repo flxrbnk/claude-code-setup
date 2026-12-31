@@ -4,7 +4,7 @@ Ein Skript, das Claude Code und eine feste Auswahl an Plugins installiert.
 
 ## Benutzen
 
-Voraussetzungen: Node.js (ponytail und `setup.sh`) und [uv](https://docs.astral.sh/uv/) (graphify).
+Voraussetzungen: Node.js (ponytail, caveman und `setup.sh`) und [uv](https://docs.astral.sh/uv/) (graphify).
 
 Einmal pro Rechner im Terminal:
 
@@ -15,7 +15,7 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 
 Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
-`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
+`setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
 Außerdem fügt es `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
 
