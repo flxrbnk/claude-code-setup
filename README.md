@@ -27,6 +27,7 @@ Das Skript trägt `~/.local/bin` in `~/.bashrc` (oder `~/.zshrc`) ein, damit das
 Zur Auswahl stehen:
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
+- `plan-modus`: Claude startet immer im Plan-Modus. Es schaut sich erst um und legt einen Plan vor, Dateien ändert es erst nach Zustimmung. Ohne diese Datei startet Claude Code im Auto-Modus und legt direkt los.
 
 Für eine weitere Auswahl einfach eine neue `.json`-Datei in `settings/` legen.
 
@@ -71,9 +72,9 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 | `/add-dir <Ordner>` | Gibt einen Ordner außerhalb des Projekts frei |
 | `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/compact` | Fasst den Verlauf zusammen und macht Platz |
-| `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert |
+| `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert. Beim Zustimmen „manually approve edits“ wählen, dann fragt es vor jeder Änderung. Mit Shift+Tab wechselt man den Modus |
 | `/rewind` | Setzt Gespräch oder Code auf einen früheren Stand zurück |
-| `/superpowers:brainstorming <Idee>` | Klärt die Idee und startet den Ablauf Design, Plan, Umsetzung |
+| `/superpowers:brainstorming <Idee>` | Claude fragt erst, was man will und warum, und schlägt Wege vor. Danach folgen Design, Plan und Umsetzung |
 | `/mattpocock-skills:grill-me` | Interview, das Lücken im Plan findet |
 | `/ponytail:ponytail off` | Schaltet Ponytail für die Sitzung ab |
 | `/caveman:caveman` | Extrem knappe Antworten, „normal mode“ schaltet es wieder ab |
