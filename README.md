@@ -10,6 +10,7 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 
 | Befehl | Erklärung |
 |---|---|
+| `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/context` | Zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen |
 | `/usage` | Zeigt, wie viel vom Kontingent verbraucht ist |
 | `/plugin` | Plugins ansehen, ein- und ausschalten |
@@ -17,7 +18,6 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 | `/hooks` | Zeigt die eingerichteten Hooks |
 | `/sandbox` | Zeigt, ob die Sandbox läuft und was fehlt |
 | `/add-dir <Ordner>` | Gibt einen Ordner außerhalb des Projekts frei |
-| `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/compact` | Fasst den Verlauf zusammen und macht Platz |
 | `/plan <Aufgabe>` | Claude plant erst, bevor es etwas ändert. Beim Zustimmen „manually approve edits“ wählen, dann fragt es vor jeder Änderung. Mit Shift+Tab wechselt man den Modus |
 | `/rewind` | Setzt Gespräch oder Code auf einen früheren Stand zurück |
