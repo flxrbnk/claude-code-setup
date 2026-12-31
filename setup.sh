@@ -81,13 +81,15 @@ fs.writeFileSync(ziel, JSON.stringify(ja.reduce(mische, basis), null, 2) + "\n")
 JS
 fi
 
-# Die CLAUDE.md für den Firma-Modus liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
+# Ersatz für git diff im Firma-Modus und der Hinweis darauf. Die CLAUDE.md liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
 zeile="@~/.claude/firma.md"
 if [[ $firma == [jJ]* ]]; then
+  mkdir -p ~/.local/bin
+  cp "$repo/firma/safe-diff" ~/.local/bin/safe-diff
   cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
   grep -qsxF "$zeile" ~/.claude/CLAUDE.md || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
 elif [[ -f ~/.claude/firma.md ]]; then
-  rm ~/.claude/firma.md
+  rm -f ~/.claude/firma.md ~/.local/bin/safe-diff
   rest=$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)
   printf '%s\n' "$rest" > ~/.claude/CLAUDE.md
 fi
