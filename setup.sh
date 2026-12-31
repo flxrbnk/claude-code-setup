@@ -5,10 +5,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
-# Damit neue Terminals claude und uv finden: ~/.local/bin in ~/.bashrc oder ~/.zshrc eintragen
+# In ~/.bashrc oder ~/.zshrc eintragen: PATH, damit neue Terminals claude und uv finden,
+# und TMPDIR, weil Claude es in Befehlen benutzt und es unter Linux oft leer ist
 rc=~/.$(basename "$SHELL")rc
-zeile='export PATH="$HOME/.local/bin:$PATH"'
-grep -qsxF "$zeile" "$rc" || printf '\n%s\n' "$zeile" >> "$rc"
+for zeile in 'export PATH="$HOME/.local/bin:$PATH"' 'export TMPDIR="${TMPDIR:-/tmp}"'; do
+  grep -qsxF "$zeile" "$rc" || printf '\n%s\n' "$zeile" >> "$rc"
+done
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
 read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installiert nichts selbst [j/n] " firma
