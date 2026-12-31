@@ -28,6 +28,7 @@ if [[ ${#einstellungen[@]} -gt 0 && -f ~/.claude/settings.json ]]; then
   echo "  m = mergen: deine Einträge bleiben, die neuen kommen dazu"
   echo "  u = überschreiben: deine Einträge gehen verloren, nur die Plugin-Einträge bleiben"
   read -p "Mergen oder überschreiben? [m/u] " modus
+  modus=${modus:-m}
 fi
 
 # Die Sandbox braucht unter Linux bubblewrap und socat
@@ -101,8 +102,9 @@ if [[ $skills == [jJ]* ]]; then
   uv tool install graphifyy
 fi
 
-if [[ -f ~/.claude/settings.json ]]; then
-  echo "Deine ~/.claude/settings.json:"
+# Nach dem Mergen das Ergebnis zeigen
+if [[ -n $modus && $modus != [uU]* ]]; then
+  echo "Deine gemergte ~/.claude/settings.json:"
   cat ~/.claude/settings.json
 fi
 
