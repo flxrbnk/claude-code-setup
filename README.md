@@ -21,7 +21,7 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 **Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-**Einstellungen:** Das Skript fügt die gewählten Dateien in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Sie gelten dann in allen Projekten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden.
+**Einstellungen:** Das Skript **überschreibt** `~/.claude/settings.json` mit den gewählten Dateien. Eigene Einträge dort gehen verloren, nur die Plugin-Einträge bleiben. Wählt man keine Datei, bleibt alles, wie es ist. Die Einstellungen gelten in allen Projekten.
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
 - `restricted`: Lesesperren und Sandbox, siehe unten.
@@ -44,7 +44,8 @@ Zur Sandbox:
 - Git braucht die gesperrte Datei `.git/config` und läuft deshalb nur über die Ausnahmen in `sandbox.excludedCommands`. Mit einer Pipe, zum Beispiel `git diff | head`, scheitert es.
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
 - Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
-- `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
+- `docker` braucht eine Ausnahme unter `sandbox.excludedCommands`.
+- Eigene Ausnahmen in `settings/restricted.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Lauf weg.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
