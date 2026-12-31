@@ -21,14 +21,14 @@ Außerdem fügt es `.claude/settings.json` in `~/.claude/settings.json` ein, vor
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
-- **Spuren der Firma im System sind gesperrt:** der Zertifikatsspeicher, Firmen-Einstellungen in `/etc`, die Protokolle in `/var/log` und Befehle wie `env` und `hostname`. Claude Code selbst und Git nutzen alles weiter. Programme, die Claude startet, sehen noch `/etc/hosts` (sonst fehlt `localhost`), die Sammeldatei `ca-certificates.crt` (sonst scheitert HTTPS), den Rechnernamen und die Umgebungsvariablen.
+- **Spuren der Firma im System sind gesperrt:** der Zertifikatsspeicher, Firmen-Einstellungen in `/etc`, die Protokolle in `/var/log` und Befehle wie `env` und `hostname`. Claude Code selbst und Git nutzen alles weiter. Programme, die Claude startet, sehen noch `/etc/hosts` (sonst fehlt `localhost`), den Rechnernamen und die Umgebungsvariablen.
 - **Lesen nur im Projekt:** Andere Ordner mit `/add-dir` freigeben.
-- **[Sandbox](https://code.claude.com/docs/en/sandboxing):** Die Sperren gelten auch für Shell-Befehle und Skripte. Sie schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
+- **[Sandbox](https://code.claude.com/docs/en/sandboxing):** Die Sperren gelten auch für Shell-Befehle und Skripte. Sie schreiben nur im Projektordner und haben kein Internet, Claude kann also nichts herunterladen oder installieren. Pakete installiert man selbst im Terminal. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
 
 Zur Sandbox:
 
 - Läuft sie? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
-- Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
+- Befehle an der Sandbox vorbei („unsandboxed“) sind abgeschaltet.
 - Wird ein Programm aus dem Home-Ordner nicht gefunden, seinen Ordner unter `sandbox.filesystem.allowRead` ergänzen.
 - Git braucht die gesperrte Datei `.git/config` und läuft deshalb nur über die Ausnahmen in `sandbox.excludedCommands`. Mit einer Pipe, zum Beispiel `git diff | head`, scheitert es.
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.

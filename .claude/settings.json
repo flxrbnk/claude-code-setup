@@ -42,6 +42,10 @@
   },
   "sandbox": {
     "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "strictAllowlist": true
+    },
     "excludedCommands": [
       "git status *",
       "git diff *",
@@ -90,8 +94,7 @@
         "~/.pyenv",
         "~/.cargo/bin",
         "~/.cargo/registry",
-        "~/.rustup",
-        "/etc/ssl/certs/ca-certificates.crt"
+        "~/.rustup"
       ]
     }
   },
