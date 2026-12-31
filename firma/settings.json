@@ -15,8 +15,6 @@
       "Bash(git *)",
       "Bash(*review-package*)",
       "Bash(*/superpowers/*/scripts/*)",
-      "WebFetch",
-      "WebSearch",
       "Bash(env)",
       "Bash(printenv *)",
       "Bash(export -p)",
