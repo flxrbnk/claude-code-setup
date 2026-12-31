@@ -7,7 +7,8 @@
     ],
     "allow": [
       "Bash(safe-diff *)",
-      "Bash(safe-review *)"
+      "Bash(safe-review *)",
+      "Bash(safe-superpowers *)"
     ],
     "deny": [
       "Bash(git remote *)",
@@ -24,6 +25,7 @@
       "Bash(git blame *)",
       "Bash(git diff *)",
       "Bash(*review-package*)",
+      "Bash(*/superpowers/*/scripts/*)",
       "Bash(env)",
       "Bash(printenv *)",
       "Bash(export -p)",
@@ -57,7 +59,8 @@
       "Read(**/.drone.yml)",
       "Edit(~/.claude/plugins/**)",
       "Edit(~/.local/bin/safe-diff)",
-      "Edit(~/.local/bin/safe-review)"
+      "Edit(~/.local/bin/safe-review)",
+      "Edit(~/.local/bin/safe-superpowers)"
     ]
   },
   "sandbox": {
@@ -83,8 +86,7 @@
       "git merge-base *",
       "git ls-files *",
       "git worktree *",
-      "*/superpowers/*/scripts/*",
-      "*/document-skills/*/scripts/*"
+      "safe-superpowers *"
     ],
     "filesystem": {
       "denyRead": [
@@ -118,6 +120,9 @@
         "~/.cargo/registry",
         "~/.rustup",
         "~/.impeccable/bin"
+      ],
+      "allowWrite": [
+        "/tmp"
       ]
     }
   }

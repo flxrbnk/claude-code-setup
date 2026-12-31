@@ -17,7 +17,8 @@ read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installie
 
 repo=$(dirname "$0")
 ja=()
-nein=()
+# Freigaben aus älteren Fassungen, die immer entfernt werden
+nein=("$repo/firma/veraltet.json")
 if [[ $firma == [jJ]* ]]; then ja+=("$repo/firma/settings.json"); else nein+=("$repo/firma/settings.json"); fi
 
 # Jede Datei in settings/ ist einzeln wählbar, ein Nein entfernt sie wieder
@@ -81,15 +82,15 @@ fs.writeFileSync(ziel, JSON.stringify(ja.reduce(mische, basis), null, 2) + "\n")
 JS
 fi
 
-# Ersatz für git diff und review-package im Firma-Modus und der Hinweis darauf. Die CLAUDE.md liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
+# Sicherer Ersatz für git diff und die Superpowers-Skripte im Firma-Modus und der Hinweis darauf. Die CLAUDE.md liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
 zeile="@~/.claude/firma.md"
 if [[ $firma == [jJ]* ]]; then
   mkdir -p ~/.local/bin
-  cp "$repo/firma/safe-diff" "$repo/firma/safe-review" ~/.local/bin/
+  cp "$repo"/firma/safe-* ~/.local/bin/
   cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
   grep -qsxF "$zeile" ~/.claude/CLAUDE.md || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
 elif [[ -f ~/.claude/firma.md ]]; then
-  rm -f ~/.claude/firma.md ~/.local/bin/safe-diff ~/.local/bin/safe-review
+  rm -f ~/.claude/firma.md ~/.local/bin/safe-{diff,review,superpowers}
   rest=$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)
   printf '%s\n' "$rest" > ~/.claude/CLAUDE.md
 fi

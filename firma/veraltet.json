@@ -1,0 +1,14 @@
+{
+  "sandbox": {
+    "excludedCommands": [
+      "git diff *",
+      "*/superpowers/*/scripts/*",
+      "*/document-skills/*/scripts/*"
+    ],
+    "filesystem": {
+      "allowRead": [
+        "/etc/ssl/certs/ca-certificates.crt"
+      ]
+    }
+  }
+}
