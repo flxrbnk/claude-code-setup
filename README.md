@@ -19,7 +19,7 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 Außerdem fügt es `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
 
-- **Git ist gesperrt**, damit Origin-URL, Autoren und Commit-Nachrichten nicht ans Modell gehen: keine Git-Befehle, kein Lesen von `.git`, `.gitmodules` und der eigenen Git-Konfiguration, kein Git-Status zum Sitzungsstart.
+- **Die Origin-URL ist gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. Lokale Git-Befehle wie `status`, `log`, `diff` und `commit` gehen. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
 - **Lesen nur im Projekt:** Andere Ordner mit `/add-dir` freigeben.
 - **[Sandbox](https://code.claude.com/docs/en/sandboxing):** Die Sperren gelten auch für Shell-Befehle und Skripte. Sie schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
@@ -29,6 +29,7 @@ Zur Sandbox:
 - Läuft sie? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
 - Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
 - Wird ein Programm aus dem Home-Ordner nicht gefunden, seinen Ordner unter `sandbox.filesystem.allowRead` ergänzen.
+- Git braucht die gesperrte Datei `.git/config` und läuft deshalb nur über die Ausnahmen in `sandbox.excludedCommands`. Mit einer Pipe, zum Beispiel `git log | head`, scheitert es.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
