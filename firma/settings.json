@@ -6,24 +6,13 @@
       "~/.claude/plugins/cache"
     ],
     "allow": [
+      "Bash(safe-git *)",
       "Bash(safe-diff *)",
       "Bash(safe-review *)",
       "Bash(safe-superpowers *)"
     ],
     "deny": [
-      "Bash(git remote *)",
-      "Bash(git config *)",
-      "Bash(git fetch *)",
-      "Bash(git pull *)",
-      "Bash(git push *)",
-      "Bash(git clone *)",
-      "Bash(git ls-remote *)",
-      "Bash(git submodule *)",
-      "Bash(git reflog *)",
-      "Bash(git log *)",
-      "Bash(git show *)",
-      "Bash(git blame *)",
-      "Bash(git diff *)",
+      "Bash(git *)",
       "Bash(*review-package*)",
       "Bash(*/superpowers/*/scripts/*)",
       "Bash(env)",
@@ -34,9 +23,7 @@
       "Bash(hostnamectl *)",
       "Bash(uname -a)",
       "Bash(uname -n)",
-      "Read(**/.git/**/config)",
-      "Read(**/.git/**/FETCH_HEAD)",
-      "Read(**/.git/**/logs/**)",
+      "Read(**/.git/**)",
       "Read(**/.gitmodules)",
       "Read(~/.gitconfig)",
       "Read(~/.config/git/**)",
@@ -58,6 +45,7 @@
       "Read(**/.travis.yml)",
       "Read(**/.drone.yml)",
       "Edit(~/.claude/plugins/**)",
+      "Edit(~/.local/bin/safe-git)",
       "Edit(~/.local/bin/safe-diff)",
       "Edit(~/.local/bin/safe-review)",
       "Edit(~/.local/bin/safe-superpowers)"
@@ -71,21 +59,9 @@
       "strictAllowlist": true
     },
     "excludedCommands": [
-      "git status *",
+      "safe-git *",
       "safe-diff *",
       "safe-review *",
-      "git branch *",
-      "git add *",
-      "git commit *",
-      "git checkout *",
-      "git switch *",
-      "git restore *",
-      "git stash *",
-      "git merge *",
-      "git rev-parse *",
-      "git merge-base *",
-      "git ls-files *",
-      "git worktree *",
       "safe-superpowers *"
     ],
     "filesystem": {

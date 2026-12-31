@@ -90,7 +90,7 @@ if [[ $firma == [jJ]* ]]; then
   cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
   grep -qsxF "$zeile" ~/.claude/CLAUDE.md || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
 elif [[ -f ~/.claude/firma.md ]]; then
-  rm -f ~/.claude/firma.md ~/.local/bin/safe-{diff,review,superpowers}
+  rm -f ~/.claude/firma.md ~/.local/bin/safe-{git,diff,review,superpowers}
   rest=$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)
   printf '%s\n' "$rest" > ~/.claude/CLAUDE.md
 fi
