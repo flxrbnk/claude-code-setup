@@ -12,7 +12,6 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 |---|---|
 | `/clear` | Neues Gespräch mit leerem Kontext, spart Kontingent bei jeder neuen Aufgabe |
 | `/context` | Zeigt, wie viel Platz Skills, Tools und Verlauf im Kontextfenster belegen |
-| `/context all` | Zeigt zusätzlich jeden Skill einzeln, mit den Tokens für seine Beschreibung |
 | `/usage` | Zeigt, wie viel vom Kontingent verbraucht ist |
 | `/plugin` | Plugins ansehen, ein- und ausschalten |
 | `/skills` | Listet die geladenen Skills auf |
