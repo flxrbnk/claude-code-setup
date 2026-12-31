@@ -10,3 +10,4 @@
   - `safe-superpowers task-done PLAN_FILE N BASE`: ohne Testbefehl. Führe die Tests vorher selbst als eigenen Befehl aus und rufe `task-done` nur auf, wenn sie durchlaufen.
   - `safe-superpowers start-server` für den Visual Companion, `safe-superpowers stop-server SESSION_DIR` zum Beenden
 - Rufe `safe-git`, `safe-review` und `safe-superpowers` immer als eigenen Befehl auf, also ohne Pipe, Umleitung, `$(…)` oder Variablen davor. Mit `&&` nur untereinander. Sonst laufen sie in der Sandbox und scheitern.
+- Du hast kein Internet: `WebFetch` und `WebSearch` sind gesperrt, und deine Befehle laufen ohne Netz. Versuch nicht, über Umwege ins Netz zu kommen. Brauchst du etwas von einer Webseite, gib dem Nutzer die Adresse und bitte ihn, den Inhalt einzufügen.
