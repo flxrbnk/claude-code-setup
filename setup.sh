@@ -3,23 +3,28 @@
 set -e
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
-read -p "Einstellungen (Sperren, Sandbox) installieren? [j/n] " einstellungen
+
+# Jede Datei in settings/ ist einzeln wählbar
+einstellungen=()
+for datei in "$(dirname "$0")"/settings/*.json; do
+  read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
+  if [[ $antwort == [jJ]* ]]; then einstellungen+=("$datei"); fi
+done
 
 export PATH="$HOME/.local/bin:$PATH"
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
-if [[ $einstellungen == [jJ]* ]]; then
-  # Die Sandbox braucht unter Linux bubblewrap und socat
-  if [[ $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
-    sudo apt-get install -y bubblewrap socat
-  fi
+# Die Sandbox braucht unter Linux bubblewrap und socat
+if [[ ${einstellungen[*]} == *sperren.json* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+  sudo apt-get install -y bubblewrap socat
+fi
 
-  # .claude/settings.json in die eigenen Einstellungen in ~/.claude/settings.json einfügen
-  mkdir -p ~/.claude
-  [[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
-  node - "$(dirname "$0")/.claude/settings.json" ~/.claude/settings.json <<'JS'
+# Die gewählten Dateien in die eigenen Einstellungen in ~/.claude/settings.json einfügen
+mkdir -p ~/.claude
+[[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
+node - ~/.claude/settings.json "${einstellungen[@]}" <<'JS'
 const fs = require("fs");
-const [quelle, ziel] = process.argv.slice(2);
+const [ziel, ...quellen] = process.argv.slice(2);
 const lies = (datei) => JSON.parse(fs.readFileSync(datei));
 
 function mische(alt, neu) {
@@ -30,9 +35,8 @@ function mische(alt, neu) {
   return ergebnis;
 }
 
-fs.writeFileSync(ziel, JSON.stringify(mische(lies(ziel), lies(quelle)), null, 2) + "\n");
+fs.writeFileSync(ziel, JSON.stringify(quellen.map(lies).reduce(mische, lies(ziel)), null, 2) + "\n");
 JS
-fi
 
 marketplaces=(
   anthropics/claude-plugins-official

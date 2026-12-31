@@ -13,7 +13,7 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 ./claude-code-setup/setup.sh
 ```
 
-Das Skript fragt zuerst, ob es die Skills und ob es die Einstellungen installieren soll. Mit `j` antworten für ja.
+Das Skript fragt zuerst, ob es die Skills installieren soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
 
 Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
@@ -21,9 +21,14 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 **Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-Ohne die Einstellungen läuft caveman in jeder Sitzung automatisch mit.
+**Einstellungen:** Das Skript fügt die gewählten Dateien in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Sie gelten dann in allen Projekten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
-**Einstellungen:** Das Skript fügt `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden. Das gilt dann in allen Projekten:
+- `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
+- `sperren`: Lesesperren und Sandbox, siehe unten.
+
+Für eine weitere Auswahl einfach eine neue `.json`-Datei in `settings/` legen.
+
+Das bewirkt `sperren`:
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
@@ -40,8 +45,6 @@ Zur Sandbox:
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
 - Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
-
-Caveman ist nicht dauerhaft an: Claude nutzt es nur bei Bedarf oder nach `/caveman:caveman`. „normal mode“ schaltet es wieder ab.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
@@ -76,7 +79,7 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 | Datei | Zweck |
 |---|---|
 | `setup.sh` | Installiert Claude Code und auf Nachfrage Skills und Einstellungen für den ganzen Rechner |
-| `.claude/settings.json` | Einstellungen, die `setup.sh` für den ganzen Rechner übernimmt |
+| `settings/` | Einstellungen, einzeln wählbar in `setup.sh` |
 
 ## MCP-Server
 

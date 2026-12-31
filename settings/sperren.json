@@ -97,8 +97,5 @@
         "~/.rustup"
       ]
     }
-  },
-  "env": {
-    "CAVEMAN_DEFAULT_MODE": "manual"
   }
 }
