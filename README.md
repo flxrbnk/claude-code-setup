@@ -15,7 +15,7 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 
 `setup.sh` installiert zuerst Claude Code, falls es fehlt (macOS / Linux). Dann fragt es, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
 
-Danach ein neues Terminal öffnen und Claude Code mit `claude` starten, beim ersten Mal anmelden.
+Das Skript trägt `~/.local/bin` in `~/.bashrc` (oder `~/.zshrc`) ein, damit das Terminal `claude` findet. Danach ein neues Terminal öffnen und Claude Code mit `claude` starten, beim ersten Mal anmelden.
 
 **Skills:** Das Skript installiert diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify, impeccable und caveman. Sie gelten in allen Projekten auf dem Rechner. Für graphify installiert es auch [uv](https://docs.astral.sh/uv/), falls es fehlt. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
