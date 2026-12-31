@@ -17,13 +17,12 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
 `setup.sh` installiert Claude Code, falls es fehlt (macOS / Linux), und diese Plugins: superpowers, mattpocock-skills, document-skills, ponytail, ui-ux-pro-max, graphify und impeccable. Sie gelten in allen Projekten auf dem Rechner. In einem einzelnen Projekt abschalten: `claude plugin disable <name> --scope local`.
 
-Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit `git status`, `git diff` und `git log` ohne Nachfrage ausführen, fragt vor `git push` und liest keine `.env`-Dateien und nichts in den Ordnern `secrets/` und `certificates/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
+Außerdem trägt es die Rechte aus `.claude/settings.json` in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Claude darf damit keine Git-Befehle ausführen und liest keine `.env`-Dateien und nichts in den Ordnern `secrets/` und `certificates/`. Rechte, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
 Zusätzlich schaltet es die [Sandbox](https://code.claude.com/docs/en/sandboxing) ein. Shell-Befehle von Claude kommen damit auch über Umwege wie `grep -r` oder eigene Skripte nicht an die gesperrten Dateien, schreiben nur im Projektordner und fragen vor neuen Internetadressen. Unter Linux installiert das Skript dafür `bubblewrap` und `socat` und fragt nach dem Passwort.
 
 - Läuft die Sandbox? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
 - Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
-- `git add -A` kann in der Sandbox scheitern, einzelne Dateien hinzufügen geht.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
