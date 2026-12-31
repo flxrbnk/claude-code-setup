@@ -3,7 +3,7 @@
   "permissions": {
     "blockReadsOutsideWorkingDirectories": true,
     "additionalDirectories": [
-      "~/.claude/plugins/cache/claude-plugins-official/superpowers"
+      "~/.claude/plugins/cache"
     ],
     "deny": [
       "Bash(git remote *)",
@@ -49,7 +49,8 @@
       "git merge-base *",
       "git ls-files *",
       "git worktree *",
-      "*/subagent-driven-development/scripts/*"
+      "*/superpowers/*/scripts/*",
+      "*/document-skills/*/scripts/*"
     ],
     "filesystem": {
       "allowRead": [
@@ -62,5 +63,8 @@
         "~/.rustup"
       ]
     }
+  },
+  "env": {
+    "CAVEMAN_DEFAULT_MODE": "manual"
   }
 }

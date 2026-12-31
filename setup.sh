@@ -55,3 +55,6 @@ function mische(alt, neu) {
 
 fs.writeFileSync(ziel, JSON.stringify(mische(lies(ziel), lies(quelle)), null, 2) + "\n");
 JS
+
+# Graphify kann sich in der Sandbox nicht selbst installieren
+uv tool install graphifyy

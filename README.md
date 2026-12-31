@@ -29,8 +29,12 @@ Zur Sandbox:
 - Läuft sie? In Claude Code `/sandbox` eingeben. Fehlt etwas, steht dort der Grund.
 - Fragt Claude, ob ein Befehl „unsandboxed“ laufen darf, gilt für diesen Befehl kein Schutz.
 - Wird ein Programm aus dem Home-Ordner nicht gefunden, seinen Ordner unter `sandbox.filesystem.allowRead` ergänzen.
-- Git braucht die gesperrte Datei `.git/config` und läuft deshalb nur über die Ausnahmen in `sandbox.excludedCommands`. Mit einer Pipe, zum Beispiel `git diff | head`, scheitert es. Die Skripte von Superpowers haben eine eigene Ausnahme.
+- Git braucht die gesperrte Datei `.git/config` und läuft deshalb nur über die Ausnahmen in `sandbox.excludedCommands`. Mit einer Pipe, zum Beispiel `git diff | head`, scheitert es.
+- Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
+- Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands` in `~/.claude/settings.json`.
+
+Caveman ist nicht dauerhaft an: Claude nutzt es nur bei Bedarf oder nach `/caveman:caveman`. „normal mode“ schaltet es wieder ab.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
