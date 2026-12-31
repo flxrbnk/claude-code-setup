@@ -24,11 +24,11 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 **Einstellungen:** Das Skript fügt die gewählten Dateien in `~/.claude/settings.json` ein, vorhandene Einstellungen bleiben erhalten. Sie gelten dann in allen Projekten. Regeln, die hier entfernt werden, müssen dort von Hand gelöscht werden.
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
-- `sperren`: Lesesperren und Sandbox, siehe unten.
+- `restricted`: Lesesperren und Sandbox, siehe unten.
 
 Für eine weitere Auswahl einfach eine neue `.json`-Datei in `settings/` legen.
 
-Das bewirkt `sperren`:
+Das bewirkt `restricted`:
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.

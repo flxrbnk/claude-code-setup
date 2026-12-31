@@ -15,7 +15,7 @@ export PATH="$HOME/.local/bin:$PATH"
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
 # Die Sandbox braucht unter Linux bubblewrap und socat
-if [[ ${einstellungen[*]} == *sperren.json* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+if [[ ${einstellungen[*]} == *restricted.json* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
   sudo apt-get install -y bubblewrap socat
 fi
 
