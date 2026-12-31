@@ -6,7 +6,8 @@
       "~/.claude/plugins/cache"
     ],
     "allow": [
-      "Bash(safe-diff *)"
+      "Bash(safe-diff *)",
+      "Bash(safe-review *)"
     ],
     "deny": [
       "Bash(git remote *)",
@@ -55,7 +56,8 @@
       "Read(**/.travis.yml)",
       "Read(**/.drone.yml)",
       "Edit(~/.claude/plugins/**)",
-      "Edit(~/.local/bin/safe-diff)"
+      "Edit(~/.local/bin/safe-diff)",
+      "Edit(~/.local/bin/safe-review)"
     ]
   },
   "sandbox": {
@@ -68,6 +70,7 @@
     "excludedCommands": [
       "git status *",
       "safe-diff *",
+      "safe-review *",
       "git branch *",
       "git add *",
       "git commit *",
