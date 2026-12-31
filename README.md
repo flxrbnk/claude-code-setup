@@ -10,7 +10,6 @@ Einmal pro Rechner im Terminal:
 
 ```bash
 git clone https://github.com/flxrbnk/claude-code-setup.git
-./claude-code-setup/setup.sh
 ```
 
 `setup.sh` installiert zuerst Claude Code, falls es fehlt (macOS / Linux). Dann fragt es, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
