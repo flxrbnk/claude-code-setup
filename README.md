@@ -29,11 +29,11 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 Zur Auswahl stehen:
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
-- `restricted`: Lesesperren und Sandbox, siehe unten.
+- `firma`: Lesesperren und Sandbox, siehe unten.
 
 Für eine weitere Auswahl einfach eine neue `.json`-Datei in `settings/` legen.
 
-Das bewirkt `restricted`:
+Das bewirkt `firma`:
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
@@ -50,7 +50,7 @@ Zur Sandbox:
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
 - Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands`.
-- Eigene Ausnahmen in `settings/restricted.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Überschreiben weg.
+- Eigene Ausnahmen in `settings/firma.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Überschreiben weg.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
