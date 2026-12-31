@@ -18,6 +18,14 @@
       "Bash(git log *)",
       "Bash(git show *)",
       "Bash(git blame *)",
+      "Bash(env)",
+      "Bash(printenv *)",
+      "Bash(export -p)",
+      "Bash(set)",
+      "Bash(hostname *)",
+      "Bash(hostnamectl *)",
+      "Bash(uname -a)",
+      "Bash(uname -n)",
       "Read(**/.git/**/config)",
       "Read(**/.git/**/FETCH_HEAD)",
       "Read(**/.git/**/logs/**)",
@@ -53,6 +61,28 @@
       "*/document-skills/*/scripts/*"
     ],
     "filesystem": {
+      "denyRead": [
+        "/etc/resolv.conf",
+        "/etc/environment",
+        "/etc/hostname",
+        "/etc/mailname",
+        "/etc/gitconfig",
+        "/etc/npmrc",
+        "/etc/pip.conf",
+        "/etc/krb5.conf",
+        "/etc/sssd",
+        "/etc/samba",
+        "/etc/apt",
+        "/etc/docker",
+        "/etc/NetworkManager",
+        "/etc/profile.d",
+        "/etc/ca-certificates.conf",
+        "/etc/ssl/certs",
+        "/usr/local/share/ca-certificates",
+        "/run/systemd/resolve",
+        "/run/NetworkManager",
+        "/var/log"
+      ],
       "allowRead": [
         "~/.local/bin",
         "~/.local/share/uv",
@@ -60,7 +90,8 @@
         "~/.pyenv",
         "~/.cargo/bin",
         "~/.cargo/registry",
-        "~/.rustup"
+        "~/.rustup",
+        "/etc/ssl/certs/ca-certificates.crt"
       ]
     }
   },
