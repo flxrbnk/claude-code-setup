@@ -13,7 +13,7 @@ git clone https://github.com/flxrbnk/claude-code-setup.git
 ./claude-code-setup/setup.sh
 ```
 
-Das Skript fragt zuerst, ob es die Skills installieren soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
+Das Skript fragt zuerst, ob es die Skills installieren und den Firma-Modus einrichten soll, und dann einzeln für jede Datei in `settings/`. Mit `j` antworten für ja.
 
 Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 
@@ -29,11 +29,17 @@ Danach Claude Code mit `claude` neu starten, beim ersten Mal anmelden.
 Zur Auswahl stehen:
 
 - `caveman-manuell`: Claude nutzt caveman nur bei Bedarf oder nach `/caveman:caveman`. Ohne diese Datei läuft es in jeder Sitzung automatisch mit.
-- `firma`: Lesesperren und Sandbox, siehe unten.
 
 Für eine weitere Auswahl einfach eine neue `.json`-Datei in `settings/` legen.
 
-Das bewirkt `firma`:
+**Firma-Modus (restricted):** Er besteht aus zwei Dateien.
+
+- `firma/settings.json`: Lesesperren und Sandbox, kommt wie die anderen Einstellungen in `~/.claude/settings.json`.
+- `firma/CLAUDE.md`: sagt Claude, dass es nichts installieren kann und dir die Installationsbefehle geben soll. Das Skript legt sie als `~/.claude/firma.md` ab und bindet sie mit einer Zeile in `~/.claude/CLAUDE.md` ein, der Rest dieser Datei bleibt.
+
+Zum Abschalten `setup.sh` ohne Firma-Modus, aber mit `caveman-manuell` ausführen, „überschreiben“ wählen und `~/.claude/firma.md` löschen.
+
+Das bewirken die Einstellungen:
 
 - **Origin-URL und E-Mail aus Git sind gesperrt**, damit das Modell nicht sieht, wohin das Repo gehört. `status`, `diff`, `add`, `commit` und `branch` gehen, `log`, `show` und `blame` nicht. `push`, `pull`, `fetch`, `remote` und `config` macht man selbst im Terminal.
 - **Geheimes ist gesperrt:** `.env`-Dateien und die Ordner `secrets/` und `certificates/`.
@@ -50,7 +56,7 @@ Zur Sandbox:
 - Die Skripte von superpowers und document-skills laufen außerhalb der Sandbox, sonst scheitern sie. Claude kann Plugin-Dateien lesen, aber nicht ändern.
 - Meldet jeder Befehl einen Fehler von graphify, kommt `uvx` nicht ins Internet. Im Firmennetz hilft eventuell `export UV_SYSTEM_CERTS=1` in `~/.bashrc`.
 - `docker` braucht eine Ausnahme unter `sandbox.excludedCommands`.
-- Eigene Ausnahmen in `settings/firma.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Überschreiben weg.
+- Eigene Ausnahmen in `firma/settings.json` eintragen und `setup.sh` neu ausführen, sonst sind sie beim nächsten Überschreiben weg.
 
 Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketplaces`.
 
@@ -85,7 +91,8 @@ Weitere Plugins im Skript unter `plugins` ergänzen, die Quelle unter `marketpla
 | Datei | Zweck |
 |---|---|
 | `setup.sh` | Installiert Claude Code und auf Nachfrage Skills und Einstellungen für den ganzen Rechner |
-| `settings/` | Einstellungen, einzeln wählbar in `setup.sh` |
+| `firma/` | Einstellungen und `CLAUDE.md` für den Firma-Modus |
+| `settings/` | Weitere Einstellungen, einzeln wählbar in `setup.sh` |
 
 ## MCP-Server
 

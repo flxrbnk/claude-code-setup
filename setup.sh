@@ -3,10 +3,14 @@
 set -e
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
+read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installiert nichts selbst [j/n] " firma
+
+repo=$(dirname "$0")
+einstellungen=()
+if [[ $firma == [jJ]* ]]; then einstellungen+=("$repo/firma/settings.json"); fi
 
 # Jede Datei in settings/ ist einzeln wählbar
-einstellungen=()
-for datei in "$(dirname "$0")"/settings/*.json; do
+for datei in "$repo"/settings/*.json; do
   read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
   if [[ $antwort == [jJ]* ]]; then einstellungen+=("$datei"); fi
 done
@@ -22,7 +26,7 @@ export PATH="$HOME/.local/bin:$PATH"
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
 # Die Sandbox braucht unter Linux bubblewrap und socat
-if [[ ${einstellungen[*]} == *firma.json* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+if [[ $firma == [jJ]* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
   sudo apt-get install -y bubblewrap socat
 fi
 
@@ -49,6 +53,12 @@ const basis = /^u/i.test(modus) ? { enabledPlugins, extraKnownMarketplaces } : a
 const neu = quellen.map(lies).reduce(mische, basis);
 fs.writeFileSync(ziel, JSON.stringify(neu, null, 2) + "\n");
 JS
+fi
+
+# Die CLAUDE.md für den Firma-Modus liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
+if [[ $firma == [jJ]* ]]; then
+  cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
+  grep -qsxF "@~/.claude/firma.md" ~/.claude/CLAUDE.md || printf '\n@~/.claude/firma.md\n' >> ~/.claude/CLAUDE.md
 fi
 
 marketplaces=(
