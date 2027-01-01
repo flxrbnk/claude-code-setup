@@ -18,7 +18,7 @@ git clone https://github.com/flxrbnk/terminal-setup.git
 
 `setup.sh` installiert auf Nachfrage auch tmux mit dem Theme Catppuccin und der `.tmux.conf` aus `tmux/`. Eine vorhandene `.tmux.conf` wird als `.tmux.conf.bak-<Datum>` gesichert.
 
-## Nützliche Befehle
+## Nützliche Claude Code Befehle
 
 | Befehl | Erklärung |
 |---|---|
