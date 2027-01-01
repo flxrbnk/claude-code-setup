@@ -47,6 +47,7 @@ fi
 if [[ ${#ja[@]} -gt 0 || -f ~/.claude/settings.json ]]; then
   mkdir -p ~/.claude
   [[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
+  vorher=$(cat ~/.claude/settings.json)
   node - "$modus" ~/.claude/settings.json "${ja[@]}" -- "${nein[@]}" <<'JS'
 const fs = require("fs");
 const [modus, ziel, ...dateien] = process.argv.slice(2);
@@ -147,8 +148,13 @@ fi
 
 # Nach dem Mergen das Ergebnis zeigen
 if [[ -n $modus && $modus != [uU]* ]]; then
-  echo "Deine gemergte ~/.claude/settings.json:"
-  cat ~/.claude/settings.json
+  aenderung=$(diff <(printf '%s\n' "$vorher") ~/.claude/settings.json | sed -n 's/^< /- /p; s/^> /+ /p' || true)
+  if [[ -n $aenderung ]]; then
+    echo "Änderungen an ~/.claude/settings.json (- entfernt, + neu):"
+    echo "$aenderung"
+  else
+    echo "~/.claude/settings.json unverändert."
+  fi
 fi
 
 echo "Fertig. Jetzt ein neues Terminal öffnen oder hier ausführen: source $rc"
