@@ -242,6 +242,9 @@ if [[ $nvim_config == [jJ]* ]]; then
   cp -r "$repo"/nvim/{init.lua,lua,lazy-lock.json,.stylua.toml} "$ziel"/
 
   echo "Plugins installieren ..."
+  # Der erste Start überschreibt lazy-lock.json mit den neuesten Versionen, deshalb danach noch einmal kopieren
+  nvim --headless +qa
+  cp "$repo/nvim/lazy-lock.json" "$ziel"/
   nvim --headless "+Lazy! restore" +qa
 
   echo "LSPs, Formatter und Debugger installieren ..."
