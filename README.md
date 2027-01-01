@@ -1,9 +1,9 @@
-# claude-code-setup
+# terminal-setup
 
 `setup.sh` installiert Claude Code, eine feste Auswahl an Skills und Einstellungen.
 
 ```bash
-git clone https://github.com/flxrbnk/claude-code-setup.git
+git clone https://github.com/flxrbnk/terminal-setup.git
 ```
 
 ## Neovim
