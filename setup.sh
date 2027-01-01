@@ -13,13 +13,16 @@ for zeile in 'export PATH="$HOME/.local/bin:$PATH"' 'export TMPDIR="${TMPDIR:-/t
 done
 
 read -p "Skills (Plugins) installieren? [j/n] " skills
-read -p "Firma-Modus (restricted) einrichten? Sperren, Sandbox, Claude installiert nichts selbst [j/n] " firma
+read -p "Darf Claude außerhalb des Projektordners lesen? [j/n] " zugriff
+read -p "Darf Claude ins Internet (Downloads, Installationen)? [j/n] " internet
 
 repo=$(dirname "$0")
 ja=()
-# Freigaben aus älteren Fassungen, die immer entfernt werden
-nein=("$repo/firma/veraltet.json")
-if [[ $firma == [jJ]* ]]; then ja+=("$repo/firma/settings.json"); else nein+=("$repo/firma/settings.json"); fi
+# Einträge aus älteren Fassungen, die immer entfernt werden
+nein=("$repo/isolation/veraltet.json")
+# j = erlaubt (keine Einschränkung), sonst einschränken
+if [[ $zugriff == [jJ]* ]]; then nein+=("$repo/isolation/projekt.json"); else ja+=("$repo/isolation/projekt.json"); fi
+if [[ $internet == [jJ]* ]]; then nein+=("$repo/isolation/internet.json"); else ja+=("$repo/isolation/internet.json"); fi
 
 # Jede Datei in settings/ ist einzeln wählbar, ein Nein entfernt sie wieder
 for datei in "$repo"/settings/*.json; do
@@ -38,8 +41,8 @@ if [[ -f ~/.claude/settings.json ]]; then
   fi
 fi
 
-# Die Sandbox braucht unter Linux bubblewrap und socat
-if [[ $firma == [jJ]* && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+# Die Sandbox (für Projekt- oder Internetsperre) braucht unter Linux bubblewrap und socat
+if [[ ( $zugriff != [jJ]* || $internet != [jJ]* ) && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
   sudo apt-get install -y bubblewrap socat
 fi
 
@@ -96,14 +99,12 @@ md_einbinden() { # $1 Quelle, $2 Zielname, $3 Antwort (j/n)
   fi
 }
 
-# Firma-Modus: safe-Skripte für git und die Superpowers-Skripte, dazu der Hinweis in einer eigenen CLAUDE.md
-if [[ $firma == [jJ]* ]]; then
-  mkdir -p ~/.local/bin
-  cp "$repo"/firma/safe-* ~/.local/bin/
-else
-  rm -f ~/.local/bin/safe-{git,diff,review,superpowers}
-fi
-md_einbinden "$repo/firma/CLAUDE.md" firma.md "$firma"
+# safe-Skripte und CLAUDE.md aus dem früheren Firma-Modus entfernen, falls noch vorhanden
+rm -f ~/.local/bin/safe-{git,diff,review,superpowers}
+md_einbinden x firma.md n
+
+# Ohne Internet ein Hinweis, dass Claude nichts installieren kann
+md_einbinden "$repo/isolation/internet.md" internet.md "$([[ $internet == [jJ]* ]] && echo n || echo j)"
 
 # Rückfrage vor Code- und Designänderungen ist immer an
 md_einbinden "$repo/checkin/CLAUDE.md" checkin.md j

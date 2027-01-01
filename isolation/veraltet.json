@@ -1,10 +1,6 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "blockReadsOutsideWorkingDirectories": true,
-    "additionalDirectories": [
-      "~/.claude/plugins/cache"
-    ],
+    "defaultMode": "plan",
     "allow": [
       "Bash(safe-git *)",
       "Bash(safe-diff *)",
@@ -13,6 +9,19 @@
     ],
     "deny": [
       "Bash(git *)",
+      "Bash(git remote *)",
+      "Bash(git config *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(git push *)",
+      "Bash(git clone *)",
+      "Bash(git ls-remote *)",
+      "Bash(git submodule *)",
+      "Bash(git reflog *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git blame *)",
+      "Bash(git diff *)",
       "Bash(*review-package*)",
       "Bash(*/superpowers/*/scripts/*)",
       "Bash(env)",
@@ -24,6 +33,9 @@
       "Bash(uname -a)",
       "Bash(uname -n)",
       "Read(**/.git/**)",
+      "Read(**/.git/**/config)",
+      "Read(**/.git/**/FETCH_HEAD)",
+      "Read(**/.git/**/logs/**)",
       "Read(**/.gitmodules)",
       "Read(~/.gitconfig)",
       "Read(~/.config/git/**)",
@@ -44,7 +56,6 @@
       "Read(**/.circleci/**)",
       "Read(**/.travis.yml)",
       "Read(**/.drone.yml)",
-      "Edit(~/.claude/plugins/**)",
       "Edit(~/.local/bin/safe-git)",
       "Edit(~/.local/bin/safe-diff)",
       "Edit(~/.local/bin/safe-review)",
@@ -52,13 +63,23 @@
     ]
   },
   "sandbox": {
-    "enabled": true,
-    "failIfUnavailable": true,
-    "allowUnsandboxedCommands": false,
-    "network": {
-      "strictAllowlist": true
-    },
     "excludedCommands": [
+      "git status *",
+      "git branch *",
+      "git add *",
+      "git commit *",
+      "git checkout *",
+      "git switch *",
+      "git restore *",
+      "git stash *",
+      "git merge *",
+      "git rev-parse *",
+      "git merge-base *",
+      "git ls-files *",
+      "git worktree *",
+      "git diff *",
+      "*/superpowers/*/scripts/*",
+      "*/document-skills/*/scripts/*",
       "safe-git *",
       "safe-diff *",
       "safe-review *",
@@ -88,17 +109,7 @@
         "/var/log"
       ],
       "allowRead": [
-        "~/.local/bin",
-        "~/.local/share/uv",
-        "~/.nvm",
-        "~/.pyenv",
-        "~/.cargo/bin",
-        "~/.cargo/registry",
-        "~/.rustup",
-        "~/.impeccable/bin"
-      ],
-      "allowWrite": [
-        "/tmp"
+        "/etc/ssl/certs/ca-certificates.crt"
       ]
     }
   }
