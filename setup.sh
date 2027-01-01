@@ -204,7 +204,11 @@ if [[ $tmux == [jJ]* ]]; then
   fi
   # Plugins aus tmux/tmux.conf, in den Ordnern, in denen TPM sie erwartet
   klone tmux-plugins/tpm ~/.tmux/plugins/tpm
-  klone catppuccin/tmux ~/.tmux/plugins/tmux
+  # Fester Stand, neuere Versionen haben andere Optionen als tmux/tmux.conf
+  if [[ ! -d ~/.tmux/plugins/tmux ]]; then
+    git clone https://github.com/catppuccin/tmux.git ~/.tmux/plugins/tmux
+    git -C ~/.tmux/plugins/tmux checkout -q a556353d60833367b13739e660d4057a96f2f4fe
+  fi
   dotfiles "$repo/tmux"
 fi
 
