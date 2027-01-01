@@ -19,16 +19,14 @@ read -p "Darf Claude ins Internet (Downloads, Installationen)? [j/n] " internet
 
 repo=$(dirname "$0")
 ja=()
-# Einträge aus älteren Fassungen, die immer entfernt werden
-nein=("$repo/isolation/veraltet.json")
 # j = erlaubt (keine Einschränkung), sonst einschränken
-if [[ $zugriff == [jJ]* ]]; then nein+=("$repo/isolation/projekt.json"); else ja+=("$repo/isolation/projekt.json"); fi
-if [[ $internet == [jJ]* ]]; then nein+=("$repo/isolation/internet.json"); else ja+=("$repo/isolation/internet.json"); fi
+[[ $zugriff == [jJ]* ]] || ja+=("$repo/isolation/projekt.json")
+[[ $internet == [jJ]* ]] || ja+=("$repo/isolation/internet.json")
 
-# Jede Datei in settings/ ist einzeln wählbar, ein Nein entfernt sie wieder
+# Jede Datei in settings/ ist einzeln wählbar
 for datei in "$repo"/settings/*.json; do
   read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
-  if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); else nein+=("$datei"); fi
+  if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); fi
 done
 
 # nvim-treesitter in nvim/lazy-lock.json braucht 0.12
@@ -51,61 +49,37 @@ if command -v apt-get >/dev/null; then
   read -p "tmux mit .tmux.conf installieren (eine vorhandene wird gesichert)? [j/n] " tmux
 fi
 
-if [[ -f ~/.claude/settings.json ]]; then
-  modus=m
-  if [[ ${#ja[@]} -gt 0 ]]; then
-    echo "Es gibt schon eine ~/.claude/settings.json."
-    echo "  m = mergen: deine eigenen Einträge bleiben, Ja fügt hinzu, Nein entfernt"
-    echo "  u = überschreiben: deine eigenen Einträge gehen verloren, nur die Plugin-Einträge bleiben"
-    read -p "Mergen oder überschreiben? [m/u] " modus
-    modus=${modus:-m}
-  fi
-fi
-
 # Die Sandbox (für Projekt- oder Internetsperre) braucht unter Linux bubblewrap und socat
 if [[ ( $zugriff != [jJ]* || $internet != [jJ]* ) && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
   sudo apt-get install -y bubblewrap socat
 fi
 
-# Die gewählten Dateien in ~/.claude/settings.json eintragen, die abgelehnten entfernen
-if [[ ${#ja[@]} -gt 0 || -f ~/.claude/settings.json ]]; then
-  mkdir -p ~/.claude
-  [[ -f ~/.claude/settings.json ]] || echo '{}' > ~/.claude/settings.json
-  vorher=$(cat ~/.claude/settings.json)
-  node - "$modus" ~/.claude/settings.json "${ja[@]}" -- "${nein[@]}" <<'JS'
+# ~/.claude/settings.json aus den gewählten Dateien neu schreiben, nur die Plugin-Einträge bleiben erhalten
+mkdir -p ~/.claude
+if [[ -f ~/.claude/settings.json ]]; then
+  sicherung=~/.claude/settings.json.bak-$(date +%Y%m%d-%H%M%S)
+  cp ~/.claude/settings.json "$sicherung"
+  echo "Gesichert: $sicherung"
+else
+  echo '{}' > ~/.claude/settings.json
+fi
+node - ~/.claude/settings.json "${ja[@]}" <<'JS'
 const fs = require("fs");
-const [modus, ziel, ...dateien] = process.argv.slice(2);
+const [ziel, ...dateien] = process.argv.slice(2);
 const lies = (datei) => JSON.parse(fs.readFileSync(datei));
-const grenze = dateien.indexOf("--");
-const ja = dateien.slice(0, grenze).map(lies);
-const nein = dateien.slice(grenze + 1).map(lies);
 
 function mische(alt, neu) {
-  if (Array.isArray(neu)) return [...new Set([...(alt ?? []), ...neu])];
+  if (Array.isArray(neu)) return [...new Set([...(alt || []), ...neu])];
   if (typeof neu !== "object") return neu;
   const ergebnis = { ...alt };
   for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
   return ergebnis;
 }
 
-function entferne(alt, weg) {
-  if (Array.isArray(alt)) return alt.filter((x) => !weg.includes(x));
-  if (typeof alt !== "object") return alt === weg ? {} : alt;
-  const ergebnis = { ...alt };
-  for (const name in weg) {
-    if (!(name in alt)) continue;
-    ergebnis[name] = entferne(alt[name], weg[name]);
-    if (typeof ergebnis[name] === "object" && !Object.keys(ergebnis[name]).length) delete ergebnis[name];
-  }
-  return ergebnis;
-}
-
-const alt = lies(ziel);
-const { enabledPlugins, extraKnownMarketplaces } = alt;
-const basis = /^u/i.test(modus) ? { enabledPlugins, extraKnownMarketplaces } : nein.reduce(entferne, alt);
-fs.writeFileSync(ziel, JSON.stringify(ja.reduce(mische, basis), null, 2) + "\n");
+const { enabledPlugins, extraKnownMarketplaces } = lies(ziel);
+const neu = dateien.map(lies).reduce(mische, { enabledPlugins, extraKnownMarketplaces });
+fs.writeFileSync(ziel, JSON.stringify(neu, null, 2) + "\n");
 JS
-fi
 
 # Eine CLAUDE.md-Vorlage über eine Zeile in ~/.claude/CLAUDE.md einbinden oder wieder entfernen
 md_einbinden() { # $1 Quelle, $2 Zielname, $3 Antwort (j/n)
@@ -166,17 +140,6 @@ if [[ $skills == [jJ]* ]]; then
 
   # Impeccable lädt sein Programm beim ersten Aufruf nach ~/.impeccable/bin, in der Sandbox ginge das nicht
   "$(ls -dt ~/.claude/plugins/cache/impeccable/impeccable/*/skills/impeccable/scripts/impeccable | head -1)" engine-probe
-fi
-
-# Nach dem Mergen das Ergebnis zeigen
-if [[ -n $modus && $modus != [uU]* ]]; then
-  aenderung=$(diff <(printf '%s\n' "$vorher") ~/.claude/settings.json | sed -n 's/^< /- /p; s/^> /+ /p' || true)
-  if [[ -n $aenderung ]]; then
-    echo "Änderungen an ~/.claude/settings.json (- entfernt, + neu):"
-    echo "$aenderung"
-  else
-    echo "~/.claude/settings.json unverändert."
-  fi
 fi
 
 klone() { # $1 GitHub-Repo, $2 Zielordner
