@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, und auf Nachfrage Skills und Einstellungen für alle Projekte auf diesem Rechner.
+# Installiert Claude Code, falls es fehlt, und auf Nachfrage Skills und Einstellungen für alle Projekte auf diesem Rechner
+# sowie die Neovim-Config, zsh mit .zshrc und tmux mit .tmux.conf.
 set -eo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -29,6 +30,26 @@ for datei in "$repo"/settings/*.json; do
   read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
   if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); else nein+=("$datei"); fi
 done
+
+# nvim-treesitter in nvim/lazy-lock.json braucht 0.12
+neovim_passt() {
+  command -v nvim >/dev/null && nvim --headless -u NONE "+lua if vim.fn.has('nvim-0.12') == 0 then vim.cmd.cq() end" +qa
+}
+
+# Neovim, zsh und tmux gibt es nur unter Linux mit apt
+if command -v apt-get >/dev/null; then
+  read -p "Neovim-Config installieren (eine vorhandene wird gesichert)? [j/n] " nvim_config
+  if [[ $nvim_config == [jJ]* ]] && ! neovim_passt; then
+    echo "Die Config braucht Neovim 0.12 oder neuer, es fehlt oder ist älter."
+    read -p "Neovim installieren (aktuelle stabile Version nach /opt)? [j/n] " neovim
+    if [[ $neovim != [jJ]* ]]; then
+      echo "Neovim-Config wird nicht installiert."
+      nvim_config=n
+    fi
+  fi
+  read -p "zsh mit Oh My Zsh und .zshrc installieren (eine vorhandene wird gesichert)? [j/n] " zsh
+  read -p "tmux mit .tmux.conf installieren (eine vorhandene wird gesichert)? [j/n] " tmux
+fi
 
 if [[ -f ~/.claude/settings.json ]]; then
   modus=m
@@ -158,4 +179,111 @@ if [[ -n $modus && $modus != [uU]* ]]; then
   fi
 fi
 
-echo "Fertig. Jetzt ein neues Terminal öffnen oder hier ausführen: source $rc"
+klone() { # $1 GitHub-Repo, $2 Zielordner
+  [[ -d $2 ]] || git clone --depth=1 "https://github.com/$1.git" "$2"
+}
+
+# Alle Dateien aus $1 als ~/.<name> ablegen (zsh/zshrc wird ~/.zshrc), abweichende vorher sichern
+dotfiles() {
+  for datei in "$1"/*; do
+    ziel=~/.$(basename "$datei")
+    cmp -s "$datei" "$ziel" && continue
+    if [[ -e $ziel || -L $ziel ]]; then
+      sicherung=$ziel.bak-$(date +%Y%m%d-%H%M%S)
+      mv "$ziel" "$sicherung"
+      echo "Gesichert: $sicherung"
+    fi
+    cp "$datei" "$ziel"
+  done
+}
+
+if [[ $tmux == [jJ]* ]]; then
+  if ! { command -v tmux && command -v git; } >/dev/null; then
+    sudo apt-get update
+    sudo apt-get install -y tmux git
+  fi
+  # Plugins aus tmux/tmux.conf, in den Ordnern, in denen TPM sie erwartet
+  klone tmux-plugins/tpm ~/.tmux/plugins/tpm
+  klone catppuccin/tmux ~/.tmux/plugins/tmux
+  dotfiles "$repo/tmux"
+fi
+
+if [[ $zsh == [jJ]* ]]; then
+  if ! { command -v zsh && command -v git; } >/dev/null; then
+    sudo apt-get update
+    sudo apt-get install -y zsh git
+  fi
+
+  # Oh My Zsh, Plugins und Theme, die zsh/zshrc lädt
+  omz=~/.oh-my-zsh
+  klone ohmyzsh/ohmyzsh $omz
+  klone zsh-users/zsh-autosuggestions $omz/custom/plugins/zsh-autosuggestions
+  klone zsh-users/zsh-syntax-highlighting $omz/custom/plugins/zsh-syntax-highlighting
+  klone zsh-users/zsh-completions $omz/custom/plugins/zsh-completions
+  klone romkatv/powerlevel10k $omz/custom/themes/powerlevel10k
+  dotfiles "$repo/zsh"
+
+  if [[ $(getent passwd "$(id -un)" | cut -d: -f7) != */zsh ]]; then
+    sudo chsh -s "$(command -v zsh)" "$(id -un)"
+    echo "zsh ist ab der nächsten Anmeldung die Standard-Shell."
+  fi
+  rc=~/.zshrc
+  starten="exec zsh"
+fi
+
+if [[ $nvim_config == [jJ]* ]]; then
+  # Systempakete, die Neovim-Plugins und Mason brauchen
+  pakete=()
+  for paar in git:git curl:curl tar:tar unzip:unzip rg:ripgrep gcc:gcc node:nodejs npm:npm python3:python3; do
+    command -v "${paar%%:*}" >/dev/null || pakete+=("${paar#*:}")
+  done
+  python3 -c 'import ensurepip' 2>/dev/null || pakete+=(python3-venv)
+  if [[ ${#pakete[@]} -gt 0 ]]; then
+    sudo apt-get update
+    sudo apt-get install -y "${pakete[@]}"
+  fi
+
+  if [[ $neovim == [jJ]* ]]; then
+    case $(uname -m) in
+      x86_64) name=nvim-linux-x86_64 ;;
+      aarch64 | arm64) name=nvim-linux-arm64 ;;
+      *) echo "Für $(uname -m) gibt es kein fertiges Neovim." >&2; exit 1 ;;
+    esac
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    curl -fL "https://github.com/neovim/neovim/releases/latest/download/$name.tar.gz" -o "$tmp/nvim.tar.gz"
+    tar -C "$tmp" -xzf "$tmp/nvim.tar.gz"
+    # Die alte Version erst löschen, wenn die neue vollständig da ist
+    sudo rm -rf "/opt/$name"
+    sudo cp -r "$tmp/$name" /opt/
+    export PATH="/opt/$name/bin:$PATH"
+    grep -qsF "/opt/$name/bin" "$rc" || printf '\n%s\n' "export PATH=\"/opt/$name/bin:\$PATH\"" >> "$rc"
+  fi
+
+  if ! neovim_passt; then
+    echo "Neovim 0.12 oder neuer startet nicht, Config bleibt unverändert." >&2
+    exit 1
+  fi
+
+  ziel=${XDG_CONFIG_HOME:-$HOME/.config}/nvim
+  if [[ -e $ziel || -L $ziel ]]; then
+    sicherung=$ziel.bak-$(date +%Y%m%d-%H%M%S)
+    mv "$ziel" "$sicherung"
+    echo "Alte Config gesichert: $sicherung"
+  fi
+  mkdir -p "$ziel"
+  cp -r "$repo"/nvim/{init.lua,lua,lazy-lock.json,.stylua.toml} "$ziel"/
+
+  echo "Plugins installieren ..."
+  nvim --headless "+Lazy! restore" +qa
+
+  echo "LSPs, Formatter und Debugger installieren ..."
+  nvim --headless "+MasonInstall html-lsp css-lsp pyright ruff stylua prettier debugpy tree-sitter-cli" +qa
+
+  echo "Treesitter-Parser installieren ..."
+  nvim --headless "+luafile $repo/nvim/parser.lua" +qa
+
+  echo "Für die Icons eine Nerd Font installieren und im Terminal einstellen: https://www.nerdfonts.com"
+fi
+
+echo "Fertig. Jetzt ein neues Terminal öffnen oder hier ausführen: ${starten:-source $rc}"

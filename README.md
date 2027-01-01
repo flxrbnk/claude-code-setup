@@ -6,6 +6,18 @@
 git clone https://github.com/flxrbnk/claude-code-setup.git
 ```
 
+## Neovim
+
+`setup.sh` installiert auf Nachfrage auch meine Neovim-Config und Neovim, falls es fehlt oder zu alt ist. Details in [nvim/README.md](nvim/README.md).
+
+## zsh
+
+`setup.sh` installiert auf Nachfrage auch zsh mit [Oh My Zsh](https://ohmyz.sh), Powerlevel10k, drei Plugins und der `.zshrc` aus `zsh/` und macht zsh zur Standard-Shell. Eine vorhandene `.zshrc` wird als `.zshrc.bak-<Datum>` gesichert.
+
+## tmux
+
+`setup.sh` installiert auf Nachfrage auch tmux mit dem Theme Catppuccin und der `.tmux.conf` aus `tmux/`. Eine vorhandene `.tmux.conf` wird als `.tmux.conf.bak-<Datum>` gesichert.
+
 ## Nützliche Befehle
 
 | Befehl | Erklärung |
