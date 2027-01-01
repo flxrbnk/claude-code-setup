@@ -1,5 +1,6 @@
 {
   "permissions": {
+    "defaultMode": "plan",
     "deny": [
       "Bash(git remote *)",
       "Bash(git config *)",

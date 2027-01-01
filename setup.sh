@@ -82,18 +82,30 @@ fs.writeFileSync(ziel, JSON.stringify(ja.reduce(mische, basis), null, 2) + "\n")
 JS
 fi
 
-# Sicherer Ersatz für git diff und die Superpowers-Skripte im Firma-Modus und der Hinweis darauf. Die CLAUDE.md liegt in einer eigenen Datei, die eigene CLAUDE.md bindet sie nur ein
-zeile="@~/.claude/firma.md"
+# Eine CLAUDE.md-Vorlage über eine Zeile in ~/.claude/CLAUDE.md einbinden oder wieder entfernen
+md_einbinden() { # $1 Quelle, $2 Zielname, $3 Antwort (j/n)
+  zeile="@~/.claude/$2"
+  if [[ $3 == [jJ]* ]]; then
+    mkdir -p ~/.claude
+    cp "$1" ~/.claude/"$2"
+    grep -qsxF "$zeile" ~/.claude/CLAUDE.md 2>/dev/null || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
+  elif [[ -f ~/.claude/$2 ]]; then
+    rm -f ~/.claude/"$2"
+    printf '%s\n' "$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)" > ~/.claude/CLAUDE.md
+  fi
+}
+
+# Firma-Modus: safe-Skripte für git und die Superpowers-Skripte, dazu der Hinweis in einer eigenen CLAUDE.md
 if [[ $firma == [jJ]* ]]; then
   mkdir -p ~/.local/bin
   cp "$repo"/firma/safe-* ~/.local/bin/
-  cp "$repo/firma/CLAUDE.md" ~/.claude/firma.md
-  grep -qsxF "$zeile" ~/.claude/CLAUDE.md || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
-elif [[ -f ~/.claude/firma.md ]]; then
-  rm -f ~/.claude/firma.md ~/.local/bin/safe-{git,diff,review,superpowers}
-  rest=$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)
-  printf '%s\n' "$rest" > ~/.claude/CLAUDE.md
+else
+  rm -f ~/.local/bin/safe-{git,diff,review,superpowers}
 fi
+md_einbinden "$repo/firma/CLAUDE.md" firma.md "$firma"
+
+# Rückfrage vor Code- und Designänderungen ist immer an
+md_einbinden "$repo/checkin/CLAUDE.md" checkin.md j
 
 marketplaces=(
   anthropics/claude-plugins-official
