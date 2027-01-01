@@ -1,6 +1,6 @@
 # terminal-setup
 
-`setup.sh` installiert Claude Code, eine feste Auswahl an Skills und Einstellungen.
+`setup.sh` installiert auf Nachfrage Claude Code, eine feste Auswahl an Skills und Einstellungen.
 
 ```bash
 git clone https://github.com/flxrbnk/terminal-setup.git

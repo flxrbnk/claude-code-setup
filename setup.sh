@@ -1,33 +1,29 @@
 #!/usr/bin/env bash
-# Installiert Claude Code, falls es fehlt, und auf Nachfrage Skills und Einstellungen für alle Projekte auf diesem Rechner
+# Installiert auf Nachfrage Claude Code mit Skills und Einstellungen für alle Projekte auf diesem Rechner
 # sowie die Neovim-Config, zsh mit .zshrc und tmux mit .tmux.conf.
 set -eo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 
-command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
-
-# In ~/.bashrc oder ~/.zshrc eintragen: PATH, damit neue Terminals claude und uv finden,
-# und TMPDIR, weil Claude es in Befehlen benutzt und es unter Linux oft leer ist
-rc=~/.$(basename "$SHELL")rc
-for zeile in 'export PATH="$HOME/.local/bin:$PATH"' 'export TMPDIR="${TMPDIR:-/tmp}"'; do
-  grep -qsxF "$zeile" "$rc" || printf '\n%s\n' "$zeile" >> "$rc"
-done
-
-read -p "Skills (Plugins) installieren? [j/n] " skills
-read -p "Darf Claude außerhalb des Projektordners lesen? [j/n] " zugriff
-read -p "Darf Claude ins Internet (Downloads, Installationen)? [j/n] " internet
-
 repo=$(dirname "$0")
-ja=()
-# j = erlaubt (keine Einschränkung), sonst einschränken
-[[ $zugriff == [jJ]* ]] || ja+=("$repo/isolation/projekt.json")
-[[ $internet == [jJ]* ]] || ja+=("$repo/isolation/internet.json")
+rc=~/.$(basename "$SHELL")rc
 
-# Jede Datei in settings/ ist einzeln wählbar
-for datei in "$repo"/settings/*.json; do
-  read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
-  if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); fi
-done
+read -p "Claude Code installieren und einrichten? [j/n] " claude
+if [[ $claude == [jJ]* ]]; then
+  read -p "Skills (Plugins) installieren? [j/n] " skills
+  read -p "Darf Claude außerhalb des Projektordners lesen? [j/n] " zugriff
+  read -p "Darf Claude ins Internet (Downloads, Installationen)? [j/n] " internet
+
+  ja=()
+  # j = erlaubt (keine Einschränkung), sonst einschränken
+  [[ $zugriff == [jJ]* ]] || ja+=("$repo/isolation/projekt.json")
+  [[ $internet == [jJ]* ]] || ja+=("$repo/isolation/internet.json")
+
+  # Jede Datei in settings/ ist einzeln wählbar
+  for datei in "$repo"/settings/*.json; do
+    read -p "Einstellungen \"$(basename "$datei" .json)\" installieren? [j/n] " antwort
+    if [[ $antwort == [jJ]* ]]; then ja+=("$datei"); fi
+  done
+fi
 
 # nvim-treesitter in nvim/lazy-lock.json braucht 0.12
 neovim_passt() {
@@ -49,97 +45,107 @@ if command -v apt-get >/dev/null; then
   read -p "tmux mit .tmux.conf installieren (eine vorhandene wird gesichert)? [j/n] " tmux
 fi
 
-# Die Sandbox (für Projekt- oder Internetsperre) braucht unter Linux bubblewrap und socat
-if [[ ( $zugriff != [jJ]* || $internet != [jJ]* ) && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
-  sudo apt-get install -y bubblewrap socat
-fi
+if [[ $claude == [jJ]* ]]; then
+  command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 
-# ~/.claude/settings.json aus den gewählten Dateien neu schreiben, nur die Plugin-Einträge bleiben erhalten
-mkdir -p ~/.claude
-if [[ -f ~/.claude/settings.json ]]; then
-  sicherung=~/.claude/settings.json.bak-$(date +%Y%m%d-%H%M%S)
-  cp ~/.claude/settings.json "$sicherung"
-  echo "Gesichert: $sicherung"
-else
-  echo '{}' > ~/.claude/settings.json
-fi
-node - ~/.claude/settings.json "${ja[@]}" <<'JS'
-const fs = require("fs");
-const [ziel, ...dateien] = process.argv.slice(2);
-const lies = (datei) => JSON.parse(fs.readFileSync(datei));
+  # In ~/.bashrc oder ~/.zshrc eintragen: PATH, damit neue Terminals claude und uv finden,
+  # und TMPDIR, weil Claude es in Befehlen benutzt und es unter Linux oft leer ist
+  for zeile in 'export PATH="$HOME/.local/bin:$PATH"' 'export TMPDIR="${TMPDIR:-/tmp}"'; do
+    grep -qsxF "$zeile" "$rc" || printf '\n%s\n' "$zeile" >> "$rc"
+  done
 
-function mische(alt, neu) {
-  if (Array.isArray(neu)) return [...new Set([...(alt || []), ...neu])];
-  if (typeof neu !== "object") return neu;
-  const ergebnis = { ...alt };
-  for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
-  return ergebnis;
-}
+  # Die Sandbox (für Projekt- oder Internetsperre) braucht unter Linux bubblewrap und socat
+  if [[ ( $zugriff != [jJ]* || $internet != [jJ]* ) && $(uname) == Linux ]] && ! { command -v bwrap && command -v socat; } >/dev/null; then
+    sudo apt-get install -y bubblewrap socat
+  fi
 
-const { enabledPlugins, extraKnownMarketplaces } = lies(ziel);
-const neu = dateien.map(lies).reduce(mische, { enabledPlugins, extraKnownMarketplaces });
-fs.writeFileSync(ziel, JSON.stringify(neu, null, 2) + "\n");
+  # ~/.claude/settings.json aus den gewählten Dateien neu schreiben, nur die Plugin-Einträge bleiben erhalten
+  mkdir -p ~/.claude
+  if [[ -f ~/.claude/settings.json ]]; then
+    sicherung=~/.claude/settings.json.bak-$(date +%Y%m%d-%H%M%S)
+    cp ~/.claude/settings.json "$sicherung"
+    echo "Gesichert: $sicherung"
+  else
+    echo '{}' > ~/.claude/settings.json
+  fi
+  node - ~/.claude/settings.json "${ja[@]}" <<'JS'
+  const fs = require("fs");
+  const [ziel, ...dateien] = process.argv.slice(2);
+  const lies = (datei) => JSON.parse(fs.readFileSync(datei));
+
+  function mische(alt, neu) {
+    if (Array.isArray(neu)) return [...new Set([...(alt || []), ...neu])];
+    if (typeof neu !== "object") return neu;
+    const ergebnis = { ...alt };
+    for (const name in neu) ergebnis[name] = mische(ergebnis[name], neu[name]);
+    return ergebnis;
+  }
+
+  const { enabledPlugins, extraKnownMarketplaces } = lies(ziel);
+  const neu = dateien.map(lies).reduce(mische, { enabledPlugins, extraKnownMarketplaces });
+  fs.writeFileSync(ziel, JSON.stringify(neu, null, 2) + "\n");
 JS
 
-# Eine CLAUDE.md-Vorlage über eine Zeile in ~/.claude/CLAUDE.md einbinden oder wieder entfernen
-md_einbinden() { # $1 Quelle, $2 Zielname, $3 Antwort (j/n)
-  zeile="@~/.claude/$2"
-  if [[ $3 == [jJ]* ]]; then
-    mkdir -p ~/.claude
-    cp "$1" ~/.claude/"$2"
-    grep -qsxF "$zeile" ~/.claude/CLAUDE.md 2>/dev/null || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
-  elif [[ -f ~/.claude/$2 ]]; then
-    rm -f ~/.claude/"$2"
-    printf '%s\n' "$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)" > ~/.claude/CLAUDE.md
+  # Eine CLAUDE.md-Vorlage über eine Zeile in ~/.claude/CLAUDE.md einbinden oder wieder entfernen
+  md_einbinden() { # $1 Quelle, $2 Zielname, $3 Antwort (j/n)
+    zeile="@~/.claude/$2"
+    if [[ $3 == [jJ]* ]]; then
+      mkdir -p ~/.claude
+      cp "$1" ~/.claude/"$2"
+      grep -qsxF "$zeile" ~/.claude/CLAUDE.md 2>/dev/null || printf '\n%s\n' "$zeile" >> ~/.claude/CLAUDE.md
+    elif [[ -f ~/.claude/$2 ]]; then
+      rm -f ~/.claude/"$2"
+      printf '%s\n' "$(grep -vxF "$zeile" ~/.claude/CLAUDE.md || true)" > ~/.claude/CLAUDE.md
+    fi
+  }
+
+  # safe-Skripte und CLAUDE.md aus dem früheren Firma-Modus entfernen, falls noch vorhanden
+  rm -f ~/.local/bin/safe-{git,diff,review,superpowers}
+  md_einbinden x firma.md n
+
+  # Ohne Internet ein Hinweis, dass Claude nichts installieren kann
+  md_einbinden "$repo/isolation/internet.md" internet.md "$([[ $internet == [jJ]* ]] && echo n || echo j)"
+
+  # Rückfrage vor Code- und Designänderungen ist immer an
+  md_einbinden "$repo/checkin/CLAUDE.md" checkin.md j
+
+  marketplaces=(
+    anthropics/claude-plugins-official
+    anthropics/skills
+    DietrichGebert/ponytail
+    nextlevelbuilder/ui-ux-pro-max-skill
+    Graphify-Labs/graphify
+    pbakaus/impeccable
+    JuliusBrussee/caveman
+  )
+
+  plugins=(
+    superpowers@claude-plugins-official
+    mattpocock-skills@claude-plugins-official
+    document-skills@anthropic-agent-skills
+    ponytail@ponytail
+    ui-ux-pro-max@ui-ux-pro-max-skill
+    graphify@graphify
+    impeccable@impeccable
+    caveman@caveman
+  )
+
+  if [[ $skills == [jJ]* ]]; then
+    for m in "${marketplaces[@]}"; do
+      claude plugin marketplace add "$m" --scope user
+    done
+
+    for p in "${plugins[@]}"; do
+      claude plugin install "$p" --scope user
+    done
+
+    # Graphify braucht uv und kann sich in der Sandbox nicht selbst installieren
+    command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+    uv tool install graphifyy
+
+    # Impeccable lädt sein Programm beim ersten Aufruf nach ~/.impeccable/bin, in der Sandbox ginge das nicht
+    "$(ls -dt ~/.claude/plugins/cache/impeccable/impeccable/*/skills/impeccable/scripts/impeccable | head -1)" engine-probe
   fi
-}
-
-# safe-Skripte und CLAUDE.md aus dem früheren Firma-Modus entfernen, falls noch vorhanden
-rm -f ~/.local/bin/safe-{git,diff,review,superpowers}
-md_einbinden x firma.md n
-
-# Ohne Internet ein Hinweis, dass Claude nichts installieren kann
-md_einbinden "$repo/isolation/internet.md" internet.md "$([[ $internet == [jJ]* ]] && echo n || echo j)"
-
-# Rückfrage vor Code- und Designänderungen ist immer an
-md_einbinden "$repo/checkin/CLAUDE.md" checkin.md j
-
-marketplaces=(
-  anthropics/claude-plugins-official
-  anthropics/skills
-  DietrichGebert/ponytail
-  nextlevelbuilder/ui-ux-pro-max-skill
-  Graphify-Labs/graphify
-  pbakaus/impeccable
-  JuliusBrussee/caveman
-)
-
-plugins=(
-  superpowers@claude-plugins-official
-  mattpocock-skills@claude-plugins-official
-  document-skills@anthropic-agent-skills
-  ponytail@ponytail
-  ui-ux-pro-max@ui-ux-pro-max-skill
-  graphify@graphify
-  impeccable@impeccable
-  caveman@caveman
-)
-
-if [[ $skills == [jJ]* ]]; then
-  for m in "${marketplaces[@]}"; do
-    claude plugin marketplace add "$m" --scope user
-  done
-
-  for p in "${plugins[@]}"; do
-    claude plugin install "$p" --scope user
-  done
-
-  # Graphify braucht uv und kann sich in der Sandbox nicht selbst installieren
-  command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-  uv tool install graphifyy
-
-  # Impeccable lädt sein Programm beim ersten Aufruf nach ~/.impeccable/bin, in der Sandbox ginge das nicht
-  "$(ls -dt ~/.claude/plugins/cache/impeccable/impeccable/*/skills/impeccable/scripts/impeccable | head -1)" engine-probe
 fi
 
 klone() { # $1 GitHub-Repo, $2 Zielordner
